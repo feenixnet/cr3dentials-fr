@@ -2,7 +2,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { QueryClient, useMutation, useQuery } from "@tanstack/react-query";
 import axios from "axios";
-
+import { toast } from "sonner";
+import { useRouter } from "next/navigation";
 export const baseUrl = process.env.NEXT_PUBLIC_APP_URL;
 
 // Create separate axios instances for different base URLs
@@ -88,20 +89,6 @@ const apiCall = async <T = unknown>(
 
     return response.data;
   } catch (error: unknown) {
-    if (axios.isAxiosError(error)) {
-      const status = error.response?.status;
-      if (status === 401) {
-        localStorage.clear();
-        // window.location.href = window.location.origin;
-        // window.location.reload();
-      }
-
-      const errorMessage =
-        error.response?.data?.message ||
-        error.message ||
-        "Something went wrong";
-      throw new Error(errorMessage);
-    }
     throw error;
   }
 };
@@ -115,11 +102,33 @@ export default function useApi<T = unknown>({
 }: ApiHookParams) {
   const queryClient = new QueryClient();
 
+  const user = useRouter();
+
   switch (method) {
     case "GET": {
       const query = useQuery({
         queryKey: key,
-        queryFn: async () => apiCall<T>(method, url),
+        queryFn: async () => {
+          try {
+            const response = await apiCall<T>(method, url);
+            return response;
+          } catch (error) {
+            if (axios.isAxiosError(error)) {
+              const status = error.response?.status;
+              if (status === 401) {
+                localStorage.clear();
+                user.push("/login");
+              }
+
+              const errorMessage =
+                error.response?.data?.message ||
+                error.message ||
+                "Something went wrong";
+              throw new Error(errorMessage);
+            }
+            throw error;
+          }
+        },
         retry: 0,
         enabled: false,
         staleTime: 1000 * 60 * 5, // 5 minutes
@@ -133,8 +142,12 @@ export default function useApi<T = unknown>({
         mutationFn: (data: unknown) =>
           apiCall<T>(method, url, data, customConfig),
         retry: 0,
-        onSuccess: () => {
+        onSuccess: (data: any) => {
+          toast(data.message, {});
           queryClient.invalidateQueries({ queryKey: key });
+        },
+        onError: (error: any) => {
+          toast(error.message, {});
         },
       });
 

@@ -21,11 +21,11 @@ export const Provider = ({ children }: PropsWithChildren) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const getUserApi = useApi({
-    key: ["login"],
-    method: "GET",
-    url: "/user/me",
-  }).get;
+  // const getUserApi = useApi({
+  //   key: ["login"],
+  //   method: "GET",
+  //   url: "/user/me",
+  // }).get;
 
   // Function to fetch and store the token
   const fetchToken = async () => {
@@ -35,13 +35,6 @@ export const Provider = ({ children }: PropsWithChildren) => {
         const token = await getAccessToken();
         if (token) {
           localStorage.setItem("token", token);
-          const response = await getUserApi?.refetch();
-
-          if (response.data.valid) {
-            setAuthToken(token);
-          } else {
-            setError("Token validation failed");
-          }
         } else {
           localStorage.removeItem("token");
         }
