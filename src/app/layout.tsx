@@ -33,19 +33,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <Root>
-          <Provider>
-            <SidebarProvider>
-              <div className="flex h-screen w-full">
-                <Sidebar />
-                <div className="flex flex-col flex-grow w-full">
-                  <TopNav />
-                  <main className="flex-grow w-full overflow-auto">
-                    {children}
-                  </main>
-                </div>
-              </div>
-            </SidebarProvider>
-          </Provider>
+          <Provider>{children}</Provider>
         </Root>
       </body>
     </html>

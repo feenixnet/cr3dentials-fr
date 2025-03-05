@@ -3,13 +3,11 @@
 import { useState } from "react";
 import { usePrivy } from "@privy-io/react-auth";
 import { useRouter } from "next/navigation";
-import { useSidebar } from "@/components/ui/sidebar";
 
 export default function LoginPage() {
   const { login, authenticated } = usePrivy();
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
-  const { setOpen } = useSidebar();
   const handleLogin = async () => {
     setIsLoading(true);
     try {
@@ -21,9 +19,6 @@ export default function LoginPage() {
     }
   };
 
-  if (!authenticated) {
-    setOpen(false);
-  }
   if (authenticated) {
     return router.push("/");
   }
