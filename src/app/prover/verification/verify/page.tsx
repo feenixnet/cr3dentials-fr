@@ -1,18 +1,19 @@
 "use client";
-import React, { useState, Fragment, useEffect } from "react";
+import React, { useState, Fragment, useEffect, Suspense } from "react";
 import { ReclaimVerification } from "../ReclaimVerificaton";
 import { ProofReview } from "../steps/ProofReview";
 import { ArrowLeft, ArrowRight, CheckCircle } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { useParams, useRouter } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
 import useApi from "@/hooks/useApi";
 import { mappingTypeToTitle } from "@/lib/utils";
 import { usePoll } from "@/hooks/use-poll";
 
-export const VerificationProcess = () => {
+const VerificationProcess = () => {
   const router = useRouter();
-  const { id } = useParams<{ id: string }>();
+  const searchParams = useSearchParams();
+  const id = searchParams.get("id");
   const getRequestDetails = useApi({
     key: ["getVerifierDetails", id],
     url: `/verification/sessions/${id}`,
@@ -175,4 +176,12 @@ export const VerificationProcess = () => {
     </div>
   );
 };
-export default VerificationProcess;
+export const VerificationProcessPage = () => {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <VerificationProcess />
+    </Suspense>
+  );
+};
+
+export default VerificationProcessPage;

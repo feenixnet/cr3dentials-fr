@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import { Clock, AlertCircle, CheckCircle } from "lucide-react";
 import { mappingTypeToTitle, VerificationStatus } from "@/lib/utils";
 import { Card } from "@/components/ui/card";
@@ -61,7 +61,7 @@ export const PendingRequestCard = ({
           Due {deadline}
         </div>
         <Button
-          onClick={() => router.push(`/prover/verification/${id}`)}
+          onClick={() => router.push(`/prover/verification/verify?id=${id}`)}
           className="px-3 py-1 text-sm font-medium text-blue-600 hover:text-blue-700"
         >
           Begin Verification
