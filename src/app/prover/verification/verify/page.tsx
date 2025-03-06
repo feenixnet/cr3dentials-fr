@@ -1,14 +1,19 @@
 "use client";
-import React, { useState, Fragment, useEffect, Suspense } from "react";
-import { ReclaimVerification } from "../ReclaimVerificaton";
+import React, {
+  useState,
+  Fragment,
+  useEffect,
+  Suspense,
+  useCallback,
+} from "react";
+import { ReclaimVerification } from "../steps/ReclaimVerificaton";
 import { ProofReview } from "../steps/ProofReview";
 import { ArrowLeft, ArrowRight, CheckCircle } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useSearchParams, useRouter } from "next/navigation";
 import useApi from "@/hooks/useApi";
-import { mappingTypeToTitle } from "@/lib/utils";
-import { usePoll } from "@/hooks/use-poll";
+import { mappingTypeToTitle, VerificationStatus } from "@/lib/utils";
 
 const VerificationProcess = () => {
   const router = useRouter();
@@ -21,11 +26,6 @@ const VerificationProcess = () => {
   }).get;
 
   const [currentStep, setCurrentStep] = useState(0);
-  const [verificationData, setVerificationData] = useState({
-    incomeProof: null,
-    employmentProof: null,
-    privacySettings: {},
-  });
 
   const steps = React.useMemo(() => {
     return (
@@ -43,47 +43,37 @@ const VerificationProcess = () => {
     setCurrentStep((prev) => Math.max(prev - 1, 0));
   };
 
-  const updateVerificationData = (key: string, value: any) => {
-    setVerificationData((prev) => ({
-      ...prev,
-      [key]: value,
-    }));
-  };
-
   useEffect(() => {
     getRequestDetails?.refetch();
   }, []);
 
   useEffect(() => {}, [getRequestDetails?.data]);
 
-  const renderStep = () => {
+  const renderStep = useCallback(() => {
+    console.log(currentStep);
     switch (currentStep) {
-      case steps.length - 1:
-        return (
-          <ProofReview
-            verificationData={verificationData}
-            onUpdate={updateVerificationData}
-          />
-        );
+      case steps.length:
+        return <ProofReview steps={steps} onGoBack={handleBack} />;
       default:
         return (
           <ReclaimVerification
             stepId={steps[currentStep]?.id}
             proofType={steps[currentStep]?.stepType}
-            onComplete={(proofs) =>
-              updateVerificationData("employmentProof", proofs)
-            }
+            onComplete={() => setCurrentStep((prev) => prev + 1)}
           />
         );
     }
-  };
+  }, [currentStep, steps]);
 
-  const isStepComplete = (stepIndex: number) => {
-    switch (stepIndex) {
-      case 0:
-        return !!verificationData.incomeProof;
-      case 1:
-        return !!verificationData.employmentProof;
+  const isStepComplete = (step: any) => {
+    if (typeof step === "number") {
+      return steps[step - 1]?.status === VerificationStatus.VERIFIED;
+    }
+    switch (step.status) {
+      case VerificationStatus.VERIFIED:
+        return true;
+      case VerificationStatus.FAILED:
+        return false;
       default:
         return false;
     }
@@ -115,18 +105,14 @@ const VerificationProcess = () => {
                 <div
                   className={`w-8 h-8 rounded-full flex items-center justify-center
                     ${
-                      isStepComplete(index)
+                      isStepComplete(step)
                         ? "bg-emerald-600 text-white"
                         : index <= currentStep
                         ? "bg-blue-600 text-white"
                         : "bg-gray-200 text-gray-600"
                     }`}
                 >
-                  {isStepComplete(index) ? (
-                    <CheckCircle size={16} />
-                  ) : (
-                    index + 1
-                  )}
+                  {isStepComplete(step) ? <CheckCircle size={16} /> : index + 1}
                 </div>
                 <span className="ml-2 text-sm font-medium text-gray-900">
                   {
@@ -136,11 +122,32 @@ const VerificationProcess = () => {
                   }
                 </span>
               </div>
-              {index < steps.length - 1 && (
+              {index < steps.length && (
                 <div className="flex-1 h-px bg-gray-200 mx-4" />
               )}
             </Fragment>
           ))}
+          <Fragment>
+            <div className="flex items-center">
+              <div
+                className={`w-8 h-8 rounded-full flex items-center justify-center
+                    ${
+                      isStepComplete(steps.length + 1)
+                        ? "bg-emerald-600 text-white"
+                        : "bg-gray-200 text-gray-600"
+                    }`}
+              >
+                {isStepComplete(steps.length + 1) ? (
+                  <CheckCircle size={16} />
+                ) : (
+                  steps.length + 1
+                )}
+              </div>
+              <span className="ml-2 text-sm font-medium text-gray-900">
+                "Review"
+              </span>
+            </div>
+          </Fragment>
         </div>
       </div>
 
@@ -148,31 +155,6 @@ const VerificationProcess = () => {
       <Card className="mb-6">
         <CardContent className="p-6">{renderStep()}</CardContent>
       </Card>
-
-      {/* Navigation */}
-      <div className="flex justify-between">
-        <Button
-          onClick={handleBack}
-          disabled={currentStep === 0}
-          variant="outline"
-          className="flex items-center"
-        >
-          <ArrowLeft size={20} className="mr-2" />
-          Back
-        </Button>
-
-        <Button
-          onClick={handleNext}
-          disabled={!canProceed()}
-          variant={canProceed() ? "default" : "outline"}
-          className="flex items-center"
-        >
-          {currentStep === steps.length - 1 ? "Submit Verification" : "Next"}
-          {currentStep < steps.length - 1 && (
-            <ArrowRight size={20} className="ml-2" />
-          )}
-        </Button>
-      </div>
     </div>
   );
 };

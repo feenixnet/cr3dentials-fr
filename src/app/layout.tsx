@@ -5,7 +5,6 @@ import { Sidebar } from "@/components/layout/sidebar";
 import { TopNav } from "@/components/layout/topnav";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import Root from "@/components/root";
-import Provider from "./providers";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -33,7 +32,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <Root>
-          <Provider>{children}</Provider>
+          <main className="flex-grow w-full overflow-auto">{children}</main>
         </Root>
       </body>
     </html>

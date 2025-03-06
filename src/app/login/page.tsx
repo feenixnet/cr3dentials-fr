@@ -1,13 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { usePrivy } from "@privy-io/react-auth";
 import { useRouter } from "next/navigation";
+import { useSidebar } from "@/components/ui/sidebar";
 
 export default function LoginPage() {
   const { login, authenticated } = usePrivy();
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
+  const { setOpen } = useSidebar();
   const handleLogin = async () => {
     setIsLoading(true);
     try {
@@ -19,9 +21,14 @@ export default function LoginPage() {
     }
   };
 
-  if (authenticated) {
-    return router.push("/");
-  }
+  useEffect(() => {
+    if (authenticated) {
+      router.push("/");
+    } else {
+      localStorage.clear();
+      setOpen(false);
+    }
+  }, [authenticated]);
 
   return (
     <main className="min-h-screen flex flex-col items-center justify-center p-6 bg-gradient-to-br from-gray-50 to-blue-50">

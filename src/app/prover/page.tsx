@@ -31,7 +31,6 @@ export const ProverDashboard = () => {
         </p>
       </div>
       <StatsOverview />
-      {/* Pending Requests */}
       <div className="mt-8">
         <div className="flex justify-between items-center mb-4">
           <h3 className="text-lg font-semibold text-gray-900">

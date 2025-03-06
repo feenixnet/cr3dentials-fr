@@ -25,6 +25,7 @@ export const PendingRequestCard = ({
   const router = useRouter();
   const getStepIcon = (status: VerificationStatus) => {
     switch (status) {
+      case VerificationStatus.VERIFIED:
       case VerificationStatus.COMPLETED:
         return <CheckCircle size={16} className="text-emerald-500" />;
       case VerificationStatus.ERROR:
@@ -33,6 +34,11 @@ export const PendingRequestCard = ({
         return <Clock size={16} className="text-gray-400" />;
     }
   };
+
+  const shouldBeginVerification = React.useMemo(
+    () => !steps.every((step) => step.status === VerificationStatus.VERIFIED),
+    [steps]
+  );
   return (
     <Card className="bg-white rounded-xl border border-gray-200 p-4 hover:shadow-lg transition-shadow">
       <div className="flex justify-between items-start mb-3">
@@ -60,12 +66,14 @@ export const PendingRequestCard = ({
           <Clock size={16} className="mr-1" />
           Due {deadline}
         </div>
-        <Button
-          onClick={() => router.push(`/prover/verification/verify?id=${id}`)}
-          className="px-3 py-1 text-sm font-medium text-blue-600 hover:text-blue-700"
-        >
-          Begin Verification
-        </Button>
+        {shouldBeginVerification && (
+          <Button
+            onClick={() => router.push(`/prover/verification/verify?id=${id}`)}
+            className="px-3 py-1 text-sm font-medium"
+          >
+            Begin Verification
+          </Button>
+        )}
       </div>
     </Card>
   );

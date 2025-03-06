@@ -102,8 +102,6 @@ export default function useApi<T = unknown>({
 }: ApiHookParams) {
   const queryClient = new QueryClient();
 
-  const user = useRouter();
-
   switch (method) {
     case "GET": {
       const query = useQuery({
@@ -117,7 +115,7 @@ export default function useApi<T = unknown>({
               const status = error.response?.status;
               if (status === 401) {
                 localStorage.clear();
-                user.push("/login");
+                window.location.href = "/login";
               }
 
               const errorMessage =
@@ -147,7 +145,8 @@ export default function useApi<T = unknown>({
           queryClient.invalidateQueries({ queryKey: key });
         },
         onError: (error: any) => {
-          toast(error.message, {});
+          console.log(error);
+          toast(error.response?.data?.message || error.message, {});
         },
       });
 

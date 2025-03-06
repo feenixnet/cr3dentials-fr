@@ -3,7 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { PropsWithChildren, useState } from "react";
 import { Toaster } from "./ui/sonner";
 import { PrivyProvider } from "@privy-io/react-auth";
-import { Sidebar } from "./ui/sidebar";
+import { Sidebar } from "./layout/sidebar";
 import { SidebarProvider } from "./ui/sidebar";
 import { TopNav } from "./layout/topnav";
 
@@ -33,7 +33,7 @@ export default function Root({ children }: PropsWithChildren) {
             <Sidebar />
             <div className="flex flex-col flex-grow w-full">
               <TopNav />
-              <main className="flex-grow w-full overflow-auto">{children}</main>
+              {children}
             </div>
           </div>
         </SidebarProvider>

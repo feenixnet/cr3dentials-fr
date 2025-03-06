@@ -13,6 +13,7 @@ import { mappingTypeToTitle, VerificationStatus } from "@/lib/utils";
 import useApi from "@/hooks/useApi";
 import { usePoll } from "@/hooks/use-poll";
 import { Button } from "@/components/ui/button";
+import { Proof } from "@reclaimprotocol/js-sdk";
 
 interface ReclaimVerificationProps {
   stepId: string;
@@ -25,8 +26,6 @@ export const ReclaimVerification = ({
   proofType,
   onComplete,
 }: ReclaimVerificationProps) => {
-  const [verificationStatus, setVerificationStatus] =
-    useState<VerificationStatus>(VerificationStatus.PENDING);
   const [proofDetails, setProofDetails] = useState<any>(null);
 
   const getStepDetails = useApi({
@@ -37,38 +36,53 @@ export const ReclaimVerification = ({
 
   const initialProvingRequest = useApi({
     key: ["initialProvingRequest", stepId],
-    url: `/verification/initiate-chase-bank-account-verification`,
+    url: `/verification/initiate-chase-verification`,
     method: "POST",
   }).post;
 
-  const { isPolling, startPolling, stopPolling } = usePoll(
-    () => getStepDetails?.refetch(),
-    2000,
-    true
-  );
+  usePoll(() => getStepDetails?.refetch(), 4000, true);
 
   useEffect(() => {
-    // if (verificationStatus === VerificationStatus.VERIFYING) {
-    //   const interval = setInterval(() => {
-    //     // Replace with actual backend call to check proof status
-    //     const mockProof = {
-    //       id: `proof-${stepId}`,
-    //       timestamp: new Date().toISOString(),
-    //       value: proofType === "Income Verification" ? "$75,000" : "Employed",
-    //       issuer: "Reclaim Protocol",
-    //       expiration: "Oct 15, 2024",
-    //     };
-    //     setProofDetails(mockProof);
-    //     setVerificationStatus(VerificationStatus.COMPLETED);
-    //     onComplete(mockProof);
-    //     clearInterval(interval);
-    //   }, 3000);
-    //   return () => clearInterval(interval);
-    // }
-  }, [verificationStatus, stepId, proofType, onComplete]);
+    if (getStepDetails?.data?.status === VerificationStatus.VERIFIED) {
+      const proof = JSON.parse(getStepDetails?.data?.proofData);
+      if (!Array.isArray(proof)) {
+        if (proof.publicData) {
+          const totalAmount = proof.publicData.reduce(
+            (acc: number, item: any) => acc + item.transactionAmount,
+            0
+          );
+          setProofDetails({
+            totalAmount,
+          });
+          return;
+        }
+        const context = proof.claimData.context;
+        try {
+          const extractedData = JSON.parse(context);
+          setProofDetails(extractedData.extractedParameters);
+        } catch (error) {
+          console.error(error);
+        }
+      } else {
+        let proofDetails = {};
+        proof.forEach((item: Proof) => {
+          const context = item.claimData.context;
+          try {
+            const extractedData = JSON.parse(context);
+            proofDetails = {
+              ...proofDetails,
+              ...extractedData.extractedParameters,
+            };
+          } catch (error) {
+            console.error(error);
+          }
+        });
+        setProofDetails(proofDetails);
+      }
+    }
+  }, [getStepDetails?.data?.status]);
 
   const startVerification = async () => {
-    setVerificationStatus(VerificationStatus.VERIFYING);
     const response = await initialProvingRequest?.mutateAsync({
       stepId,
     });
@@ -86,6 +100,7 @@ export const ReclaimVerification = ({
     );
   }
 
+  console.log(getStepDetails?.data);
   return (
     <div className="bg-white">
       <div className="flex justify-between items-start mb-6">
@@ -103,8 +118,10 @@ export const ReclaimVerification = ({
           <Button
             onClick={startVerification}
             className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+            disabled={initialProvingRequest?.isPending}
+            isLoading={initialProvingRequest?.isPending}
           >
-            Start Verification
+            Initiate Verification
             <ExternalLink size={16} className="ml-2" />
           </Button>
           <p className="text-sm text-gray-500 mt-4">
@@ -133,7 +150,7 @@ export const ReclaimVerification = ({
         </div>
       )}
 
-      {getStepDetails?.data?.statu === VerificationStatus.COMPLETED && (
+      {getStepDetails?.data?.status === VerificationStatus.VERIFIED && (
         <div className="space-y-4">
           <div className="flex items-center text-emerald-600 bg-emerald-50 rounded-lg p-4">
             <CheckCircle size={20} className="mr-2" />
@@ -170,7 +187,7 @@ export const ReclaimVerification = ({
         </div>
       )}
 
-      {getStepDetails?.data?.statu === VerificationStatus.FAILED && (
+      {getStepDetails?.data?.status === VerificationStatus.FAILED && (
         <div className="space-y-4">
           <div className="flex items-center text-red-600 bg-red-50 rounded-lg p-4">
             <AlertCircle size={20} className="mr-2" />

@@ -24,6 +24,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { usePrivy } from "@privy-io/react-auth";
+import { formatWalletAddress } from "@/lib/utils";
 
 export const TopNav = () => {
   const { user, authenticated, logout } = usePrivy();
@@ -127,7 +128,8 @@ export const TopNav = () => {
                 </AvatarFallback>
               </Avatar>
               <span className="text-sm font-medium text-gray-700">
-                {user?.email?.address || user?.wallet?.address}
+                {user?.email?.address ||
+                  formatWalletAddress(user?.wallet?.address)}
               </span>
             </Button>
           </DropdownMenuTrigger>
