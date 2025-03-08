@@ -65,7 +65,7 @@ export const ActiveRequestCard = ({
   };
 
   const handleCopyLink = () => {
-    const requestLink = `${window.location.origin}/verify?token=${token}&sessionId=${sessionId}`;
+    const requestLink = `${window.location.origin}?token=${token}&sessionId=${sessionId}`;
     copyToClipboard(requestLink);
   };
 
