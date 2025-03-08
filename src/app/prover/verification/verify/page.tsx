@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { useSearchParams, useRouter } from "next/navigation";
 import useApi from "@/hooks/useApi";
 import { mappingTypeToTitle, VerificationStatus } from "@/lib/utils";
+import { BankConnection } from "../steps/BankConnection";
 
 const VerificationProcess = () => {
   const router = useRouter();
@@ -28,11 +29,24 @@ const VerificationProcess = () => {
   const [currentStep, setCurrentStep] = useState(0);
 
   const steps = React.useMemo(() => {
-    return (
+    const verificationSteps =
       getRequestDetails?.data?.verificationSteps.sort(
         (a: any, b: any) => a.order - b.order
-      ) || []
-    );
+      ) || [];
+
+    return [
+      {
+        id: "bank",
+        title: "Bank Connection",
+        type: "template",
+      },
+      ...verificationSteps,
+      {
+        id: "review",
+        title: "Review & Submit",
+        type: "template",
+      },
+    ];
   }, [getRequestDetails?.data]);
 
   const handleNext = () => {
@@ -50,10 +64,22 @@ const VerificationProcess = () => {
   useEffect(() => {}, [getRequestDetails?.data]);
 
   const renderStep = useCallback(() => {
-    console.log(currentStep);
     switch (currentStep) {
-      case steps.length:
-        return <ProofReview steps={steps} onGoBack={handleBack} />;
+      case 0:
+        return (
+          <BankConnection
+            session={getRequestDetails?.data}
+            onUpdate={() => setCurrentStep((prev) => prev + 1)}
+          />
+        );
+      case steps.length - 1:
+        return (
+          <ProofReview
+            session={getRequestDetails?.data}
+            steps={steps}
+            onGoBack={handleBack}
+          />
+        );
       default:
         return (
           <ReclaimVerification
@@ -66,8 +92,14 @@ const VerificationProcess = () => {
   }, [currentStep, steps]);
 
   const isStepComplete = (step: any) => {
-    if (typeof step === "number") {
-      return steps[step - 1]?.status === VerificationStatus.VERIFIED;
+    if (step.id === "bank") {
+      return getRequestDetails?.data?.metadata?.bank;
+    }
+    if (
+      step.id === "review" &&
+      getRequestDetails?.data?.status === VerificationStatus.REVIEWING
+    ) {
+      return true;
     }
     switch (step.status) {
       case VerificationStatus.VERIFIED:
@@ -115,11 +147,11 @@ const VerificationProcess = () => {
                   {isStepComplete(step) ? <CheckCircle size={16} /> : index + 1}
                 </div>
                 <span className="ml-2 text-sm font-medium text-gray-900">
-                  {
-                    mappingTypeToTitle[
-                      step.stepType as keyof typeof mappingTypeToTitle
-                    ]
-                  }
+                  {step.stepType
+                    ? mappingTypeToTitle[
+                        step.stepType as keyof typeof mappingTypeToTitle
+                      ]
+                    : step.title}
                 </span>
               </div>
               {index < steps.length && (
@@ -127,27 +159,6 @@ const VerificationProcess = () => {
               )}
             </Fragment>
           ))}
-          <Fragment>
-            <div className="flex items-center">
-              <div
-                className={`w-8 h-8 rounded-full flex items-center justify-center
-                    ${
-                      isStepComplete(steps.length + 1)
-                        ? "bg-emerald-600 text-white"
-                        : "bg-gray-200 text-gray-600"
-                    }`}
-              >
-                {isStepComplete(steps.length + 1) ? (
-                  <CheckCircle size={16} />
-                ) : (
-                  steps.length + 1
-                )}
-              </div>
-              <span className="ml-2 text-sm font-medium text-gray-900">
-                "Review"
-              </span>
-            </div>
-          </Fragment>
         </div>
       </div>
 

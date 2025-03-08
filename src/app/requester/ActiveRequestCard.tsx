@@ -1,5 +1,5 @@
 import React from "react";
-import { Clock, CheckCircle, AlertTriangle } from "lucide-react";
+import { Clock, CheckCircle, AlertTriangle, Link } from "lucide-react";
 import {
   Card,
   CardContent,
@@ -8,13 +8,18 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
+import { VerificationStatus } from "@/lib/utils";
+import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
+import { Button } from "@/components/ui/button";
 
 interface ActiveRequestCardProps {
   title: string;
   description: string;
   progress: number;
   timeLeft: string;
-  status: "waiting" | "in_progress" | "review";
+  status: VerificationStatus;
+  token: string;
+  sessionId: string;
 }
 
 export const ActiveRequestCard = ({
@@ -23,25 +28,29 @@ export const ActiveRequestCard = ({
   progress,
   timeLeft,
   status,
+  token,
+  sessionId,
 }: ActiveRequestCardProps) => {
-  const getStatusIcon = (status: string) => {
+  const { copyToClipboard, isCopied } = useCopyToClipboard();
+
+  const getStatusIcon = (status: VerificationStatus) => {
     switch (status) {
-      case "waiting":
+      case VerificationStatus.PENDING:
         return <Clock size={16} />;
-      case "in_progress":
+      case VerificationStatus.VERIFIED:
         return <CheckCircle size={16} />;
-      case "review":
+      case VerificationStatus.REJECTED:
         return <AlertTriangle size={16} />;
     }
   };
 
-  const getStatusBadgeVariant = (status: string) => {
+  const getStatusBadgeVariant = (status: VerificationStatus) => {
     switch (status) {
-      case "waiting":
+      case VerificationStatus.PENDING:
         return "warning";
-      case "in_progress":
+      case VerificationStatus.VERIFIED:
         return "info";
-      case "review":
+      case VerificationStatus.REJECTED:
         return "secondary";
       default:
         return "default";
@@ -55,12 +64,19 @@ export const ActiveRequestCard = ({
       .join(" ");
   };
 
+  const handleCopyLink = () => {
+    const requestLink = `${window.location.origin}/verify?token=${token}&sessionId=${sessionId}`;
+    copyToClipboard(requestLink);
+  };
+
   return (
     <Card>
-      <CardHeader className="pb-2">
-        <h3 className="font-medium text-gray-900">{title}</h3>
-        <p className="text-sm text-gray-500">Description: {description}</p>
-      </CardHeader>
+      <div className="flex justify-between items-center">
+        <CardHeader className="pb-2">
+          <h3 className="font-medium text-gray-900">{title}</h3>
+          <p className="text-sm text-gray-500">Description: {description}</p>
+        </CardHeader>
+      </div>
       <CardContent className="pb-2">
         <div className="flex justify-between text-sm mb-1">
           <span className="text-gray-600">Progress</span>
@@ -68,15 +84,31 @@ export const ActiveRequestCard = ({
         </div>
         <Progress value={progress} className="h-2" />
       </CardContent>
-      <CardFooter className="flex items-center justify-between pt-2">
-        <span className="text-sm text-gray-500">{timeLeft}</span>
-        <Badge
-          variant={getStatusBadgeVariant(status)}
-          className="flex items-center gap-1"
+      <CardFooter className="flex flex-col pt-2 w-full gap-4">
+        <div className="flex items-center justify-between pt-2 w-full">
+          <span className="text-sm text-gray-500">{timeLeft}</span>
+          <Badge
+            variant={getStatusBadgeVariant(status as VerificationStatus)}
+            className="flex items-center gap-1"
+          >
+            {getStatusIcon(status)}
+            <span>{getStatusText(status)}</span>
+          </Badge>
+        </div>
+
+        <div
+          onClick={handleCopyLink}
+          className="flex items-center gap-1 hover:bg-gray-100 rounded-lg transition-colors text-sm p-2"
+          title="Copy verification link"
         >
-          {getStatusIcon(status)}
-          <span>{getStatusText(status)}</span>
-        </Badge>
+          <Link size={12} className="text-gray-500" />
+          Copy verification link
+        </div>
+        {isCopied && (
+          <div className="mt-2 text-xs text-emerald-600">
+            Link copied to clipboard!
+          </div>
+        )}
       </CardFooter>
     </Card>
   );

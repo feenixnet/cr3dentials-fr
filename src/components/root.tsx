@@ -16,7 +16,7 @@ export default function Root({ children }: PropsWithChildren) {
     <PrivyProvider
       appId="cm7n6okwn00xgwvzke760x8uy"
       config={{
-        loginMethods: ["email", "wallet"],
+        loginMethods: ["email", "wallet", "google"],
         appearance: {
           theme: "light",
           accentColor: "#676FFF",

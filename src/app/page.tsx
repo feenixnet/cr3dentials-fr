@@ -5,6 +5,7 @@ import { getAccessToken, usePrivy } from "@privy-io/react-auth";
 import { useSidebar } from "@/components/ui/sidebar";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { LandingView } from "@/components/layout/landing-view";
 export default function Home() {
   const { authenticated, ready } = usePrivy();
   const router = useRouter();
@@ -37,13 +38,7 @@ export default function Home() {
           </div>
         ) : authenticated ? (
           // User is authenticated - show welcome message
-          <div className="flex flex-col items-center gap-4">
-            <h1 className="text-3xl font-bold">Welcome to Cr3dentials</h1>
-            <p className="text-muted-foreground text-center max-w-md">
-              Your secure verification platform. Navigate using the sidebar to
-              access your dashboard.
-            </p>
-          </div>
+          <LandingView />
         ) : (
           // This should not be visible as the useEffect will redirect to login
           <div className="flex flex-col items-center gap-4">

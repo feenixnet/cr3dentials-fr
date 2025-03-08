@@ -69,9 +69,7 @@ export const VerificationReview = ({
 
       {/* Actions */}
       <div className="flex items-center justify-end space-x-3">
-        <Button variant="outline" className="text-gray-600">
-          Request More Information
-        </Button>
+        <Button variant="outline">Request More Information</Button>
         <Button variant="destructive">Reject</Button>
         <Button
           variant="default"
@@ -115,11 +113,7 @@ const DocumentItem = ({
       </div>
       <div className="flex items-center space-x-3">
         {getStatusIcon()}
-        <Button
-          variant="ghost"
-          size="icon"
-          className="h-8 w-8 text-gray-400 hover:text-gray-600"
-        >
+        <Button variant="ghost" size="icon" className="h-8 w-8">
           <Download size={16} />
         </Button>
       </div>

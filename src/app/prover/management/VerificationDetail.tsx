@@ -186,7 +186,7 @@ export const VerificationDetail = ({ id, onBack }: VerificationDetailProps) => {
           <Card className="bg-white rounded-xl border border-gray-200 p-6">
             <h3 className="text-lg font-medium text-gray-900 mb-4">Actions</h3>
             <div className="space-y-3">
-              <Button className="w-full flex items-center justify-center px-4 py-2 border border-gray-200 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50">
+              <Button className="w-full flex items-center justify-center px-4 py-2 border border-gray-200 rounded-lg text-sm font-medium hover:bg-gray-50">
                 {getRequestDetails?.data?.status ===
                 VerificationStatus.COMPLETED
                   ? "Download Proof"

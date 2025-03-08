@@ -1,6 +1,10 @@
 import React, { Suspense } from "react";
 import { Clock, AlertCircle, CheckCircle } from "lucide-react";
-import { mappingTypeToTitle, VerificationStatus } from "@/lib/utils";
+import {
+  calculateTimeLeft,
+  mappingTypeToTitle,
+  VerificationStatus,
+} from "@/lib/utils";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";

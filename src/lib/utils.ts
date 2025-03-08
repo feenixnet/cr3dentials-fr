@@ -108,6 +108,7 @@ export enum VerificationStatus {
   FAILED = "FAILED",
   VERIFYING = "VERIFYING",
   INITIATED = "INITIATED",
+  PROCESSING = "PROCESSING",
 }
 
 export const mappingTypeToTitle = {
@@ -117,3 +118,55 @@ export const mappingTypeToTitle = {
   IDENTITY: "Identity",
   EMPLOYMENT: "Employment",
 };
+
+export const verificationTypeParameters = {
+  income: [
+    {
+      id: "minAmount",
+      label: "Minimum Amount",
+      type: "number",
+    },
+    {
+      id: "period",
+      label: "Time Period",
+      type: "select",
+      options: [
+        { label: "Last 3 Months", value: "3" },
+        { label: "Last 6 Months", value: "6" },
+        { label: "Last Year", value: "12" },
+      ],
+    },
+  ],
+};
+
+/**
+ * Calculates the time left until a deadline in a human-readable format
+ * @param deadline - The deadline date as a string or Date object
+ * @returns A human-readable string representing the time left (e.g., "2 days left", "3 hours left")
+ */
+export function calculateTimeLeft(deadline: string | Date): string {
+  const now = new Date();
+  const deadlineDate = deadline instanceof Date ? deadline : new Date(deadline);
+
+  // If the deadline has passed
+  if (deadlineDate <= now) {
+    return "Expired";
+  }
+
+  const diffMs = deadlineDate.getTime() - now.getTime();
+  const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+  const diffHours = Math.floor(
+    (diffMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+  );
+  const diffMinutes = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+
+  if (diffDays > 0) {
+    return `${diffDays} ${diffDays === 1 ? "day" : "days"} left`;
+  } else if (diffHours > 0) {
+    return `${diffHours} ${diffHours === 1 ? "hour" : "hours"} left`;
+  } else if (diffMinutes > 0) {
+    return `${diffMinutes} ${diffMinutes === 1 ? "minute" : "minutes"} left`;
+  } else {
+    return "Less than a minute left";
+  }
+}

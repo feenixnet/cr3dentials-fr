@@ -94,12 +94,12 @@ export const VerificationList = () => {
             />
           </div>
           <Button className="flex items-center px-4 py-2 border border-gray-200 rounded-lg hover:bg-gray-50">
-            <Filter size={16} className="mr-2 text-gray-500" />
-            <span className="text-sm text-gray-600">Filter</span>
+            <Filter size={16} />
+            <span>Filter</span>
           </Button>
           <Button className="flex items-center px-4 py-2 border border-gray-200 rounded-lg hover:bg-gray-50">
-            <Calendar size={16} className="mr-2 text-gray-500" />
-            <span className="text-sm text-gray-600">Date Range</span>
+            <Calendar size={16} />
+            <span>Date Range</span>
           </Button>
         </div>
         {/* Status Filters */}

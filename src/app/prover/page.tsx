@@ -30,16 +30,13 @@ export const ProverDashboard = () => {
           Manage your verification requests and proofs
         </p>
       </div>
-      <StatsOverview />
+      {/* <StatsOverview /> */}
       <div className="mt-8">
         <div className="flex justify-between items-center mb-4">
           <h3 className="text-lg font-semibold text-gray-900">
             Pending Requests
           </h3>
-          <Button
-            onClick={() => router.push("/prover/management")}
-            className="flex items-center text-sm text-blue-600 hover:text-blue-700 bg-white"
-          >
+          <Button onClick={() => router.push("/prover/management")}>
             View all
             <ArrowRight size={16} className="ml-1" />
           </Button>

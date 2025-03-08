@@ -11,6 +11,7 @@ import { ReviewSubmit } from "./steps/ReviewSubmit";
 import { Button } from "@/components/ui/button";
 import useApi from "@/hooks/useApi";
 import { toast } from "sonner";
+import { useRouter } from "next/navigation";
 const steps = [
   {
     id: "type",
@@ -30,6 +31,7 @@ const steps = [
   },
 ];
 export const CreateVerificationRequest = () => {
+  const router = useRouter();
   const createVerificationRequest = useApi({
     key: ["create-verification-request"],
     url: "/verification/sessions/income",
@@ -41,7 +43,6 @@ export const CreateVerificationRequest = () => {
     title: "",
     description: "",
     parameters: {
-      bank: "",
       period: "",
       minAmount: "",
     },
@@ -53,6 +54,9 @@ export const CreateVerificationRequest = () => {
       },
       expiration: "",
       instructions: "",
+      verifierData: "",
+      verifierFirstName: "",
+      verifierLastName: "",
     },
   });
   const updateFormData = (field: string, value: any) => {
@@ -74,16 +78,19 @@ export const CreateVerificationRequest = () => {
       }
       await createVerificationRequest?.mutateAsync({
         verifierId: formData.proverInfo.prover.id,
+        verifierData: formData.proverInfo.verifierData,
         params: {
-          bankName: formData.parameters.bank,
           requiredMonths: formData.parameters.period,
           minAmount: formData.parameters.minAmount,
           expiryDate: formData.proverInfo.expiration,
           instructions: formData.proverInfo.instructions,
           title: verificationType?.title,
           description: verificationType?.description,
+          verifierFirstName: formData.proverInfo.verifierFirstName,
+          verifierLastName: formData.proverInfo.verifierLastName,
         },
       });
+      router.push(`/requester`);
     }
   };
   const handleBack = () => {
@@ -96,19 +103,20 @@ export const CreateVerificationRequest = () => {
     }
     if (currentStep === 1) {
       return (
-        formData.parameters.bank === "" ||
         formData.parameters.period === "" ||
         formData.parameters.minAmount === ""
       );
     }
     if (currentStep === 2) {
       return (
-        formData.proverInfo.prover.id === "" ||
+        (formData.proverInfo.prover.id === "" &&
+          formData.proverInfo.verifierData === "") ||
         formData.proverInfo.expiration === ""
       );
     }
     return false;
   }, [currentStep, formData]);
+  console.log(formData);
   const renderStep = () => {
     switch (currentStep) {
       case 0:
@@ -181,10 +189,10 @@ export const CreateVerificationRequest = () => {
       <div className="flex justify-between">
         <Button
           onClick={handleBack}
-          className={`flex items-center px-4 py-2 rounded-lg ${
+          className={`flex items-center px-4 py-2 rounded-lg text-black ${
             currentStep === 0
-              ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-              : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+              ? "bg-gray-100  cursor-not-allowed"
+              : "bg-gray-100  hover:bg-gray-200"
           }`}
         >
           <ArrowLeft size={20} className="mr-2" />

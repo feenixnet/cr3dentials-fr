@@ -20,6 +20,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useRouter } from "next/navigation";
 import useApi from "@/hooks/useApi";
+import { calculateTimeLeft, VerificationStatus } from "@/lib/utils";
 
 export const RequesterView = () => {
   const router = useRouter();
@@ -51,7 +52,7 @@ export const RequesterView = () => {
         </Button>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+      {/* <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
         <StatsCard
           title="Active Requests"
           value="12"
@@ -73,7 +74,7 @@ export const RequesterView = () => {
           trend="down"
           icon={<AlertCircle className="text-amber-600" size={24} />}
         />
-      </div>
+      </div> */}
 
       <Card className="mb-6">
         <CardHeader className="pb-3">
@@ -99,7 +100,6 @@ export const RequesterView = () => {
             <TabsList className="mb-4">
               <TabsTrigger value="all">All Requests</TabsTrigger>
               <TabsTrigger value="in_progress">In Progress</TabsTrigger>
-              <TabsTrigger value="waiting">Waiting</TabsTrigger>
               <TabsTrigger value="review">In Review</TabsTrigger>
             </TabsList>
 
@@ -111,8 +111,10 @@ export const RequesterView = () => {
                     title={request.title}
                     description={request.description}
                     progress={request.progress}
-                    timeLeft={request.timeLeft}
+                    timeLeft={calculateTimeLeft(request.expiresAt)}
                     status={request.status}
+                    token={request.verificationLink?.token}
+                    sessionId={request.id}
                   />
                 ))}
               </div>
@@ -121,7 +123,10 @@ export const RequesterView = () => {
             <TabsContent value="in_progress">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {getRequests?.data?.proverSessions
-                  ?.filter((request: any) => request.status === "PROCESSING")
+                  ?.filter(
+                    (request: any) =>
+                      request.status === VerificationStatus.PROCESSING
+                  )
                   .map((request: any) => (
                     <ActiveRequestCard
                       key={request.id}
@@ -130,32 +135,21 @@ export const RequesterView = () => {
                       progress={request.progress}
                       timeLeft={request.timeLeft}
                       status={request.status}
+                      token={request.verificationLink?.token}
+                      sessionId={request.id}
                     />
                   ))}
               </div>
             </TabsContent>
-
-            <TabsContent value="waiting">
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {getRequests?.data?.proverSessions
-                  ?.filter((request: any) => request.status === "PENDING")
-                  .map((request: any) => (
-                    <ActiveRequestCard
-                      key={request.id}
-                      title={request.title}
-                      description={request.description}
-                      progress={request.progress}
-                      timeLeft={request.timeLeft}
-                      status={request.status}
-                    />
-                  ))}
-              </div>
-            </TabsContent>
+>
 
             <TabsContent value="review">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {getRequests?.data?.proverSessions
-                  ?.filter((request: any) => request.status === "REVIEWING")
+                  ?.filter(
+                    (request: any) =>
+                      request.status === VerificationStatus.REVIEWING
+                  )
                   .map((request: any) => (
                     <ActiveRequestCard
                       key={request.id}
@@ -164,6 +158,8 @@ export const RequesterView = () => {
                       progress={request.progress}
                       timeLeft={request.timeLeft}
                       status={request.status}
+                      token={request.verificationLink?.token}
+                      sessionId={request.id}
                     />
                   ))}
               </div>

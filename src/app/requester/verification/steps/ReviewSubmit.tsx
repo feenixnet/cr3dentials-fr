@@ -1,6 +1,7 @@
 import React from "react";
 import { Check } from "lucide-react";
 import useApi from "@/hooks/useApi";
+import { verificationTypeParameters } from "@/lib/utils";
 interface ReviewSubmitProps {
   formData: any;
 }
@@ -24,8 +25,17 @@ export const ReviewSubmit = ({ formData }: ReviewSubmitProps) => {
           title="Parameters"
           items={Object.entries(formData.parameters || {}).map(
             ([key, value]) => ({
-              label: key.charAt(0).toUpperCase() + key.slice(1),
-              value: Array.isArray(value) ? value.join(", ") : value,
+              label: verificationTypeParameters[
+                formData.type as keyof typeof verificationTypeParameters
+              ]?.filter((param) => param.id === key)[0]?.label,
+              value: Array.isArray(value)
+                ? value.join(", ")
+                : verificationTypeParameters[
+                    formData.type as keyof typeof verificationTypeParameters
+                  ]
+                    ?.filter((param) => param.id === key)[0]
+                    ?.options?.find((option) => option.value === value)
+                    ?.label || String(value),
             })
           )}
         />
@@ -33,12 +43,25 @@ export const ReviewSubmit = ({ formData }: ReviewSubmitProps) => {
           title="Prover Details"
           items={[
             {
-              label: formData.proverInfo?.prover?.email
-                ? "Email"
-                : "Wallet Address",
+              label: formData.proverInfo
+                ? formData.proverInfo?.prover?.email
+                  ? "Email"
+                  : formData.proverInfo?.prover?.walletAddress
+                  ? "Wallet Address"
+                  : "Verifier Data"
+                : "Verifier Data",
               value:
                 formData.proverInfo?.prover?.email ||
-                formData.proverInfo?.prover?.walletAddress,
+                formData.proverInfo?.prover?.walletAddress ||
+                formData.proverInfo?.verifierData,
+            },
+            {
+              label: "Verifier First Name",
+              value: formData.proverInfo?.verifierFirstName,
+            },
+            {
+              label: "Verifier Last Name",
+              value: formData.proverInfo?.verifierLastName,
             },
             {
               label: "Expiration",

@@ -5,7 +5,11 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import useApi from "@/hooks/useApi";
-import { formatDate, VerificationStatus } from "@/lib/utils";
+import {
+  formatDate,
+  formatWalletAddress,
+  VerificationStatus,
+} from "@/lib/utils";
 
 interface RequestListProps {
   onSelectRequest: (id: string) => void;
@@ -101,7 +105,11 @@ export const RequestList = ({
                 </Badge>
               </div>
               <p className="text-sm text-gray-500 mb-2">
-                Requested to {request.verifier.email || "Unknown"}
+                Requested to{" "}
+                {request.verifier?.email ||
+                  formatWalletAddress(request.verifier?.walletAddress) ||
+                  request.verifier?.phoneNumber ||
+                  "Unknown"}
               </p>
               <div className="flex justify-between items-center text-xs text-gray-500">
                 <span>{formatDate(request.createdAt)}</span>

@@ -26,20 +26,10 @@ export const ParameterConfig = ({
       case "income":
         return [
           {
-            id: "bank",
-            label: "Bank",
-            type: "select",
-            options: [
-              {
-                label: "Chase",
-                value: "chase",
-              },
-            ],
-          },
-          {
             id: "minAmount",
-            label: "Minimum Amount",
+            label: "Minimum monthly income amount",
             type: "number",
+            suffix: "$",
           },
           {
             id: "period",
@@ -51,12 +41,6 @@ export const ParameterConfig = ({
               { label: "Last Year", value: "12" },
             ],
           },
-          // {
-          //   id: "sources",
-          //   label: "Income Sources",
-          //   type: "multiselect",
-          //   options: ["Salary", "Investments", "Business", "Other"],
-          // },
         ];
       case "account":
         return [
@@ -90,6 +74,8 @@ export const ParameterConfig = ({
     onChange({ ...parameters, [field]: value });
   };
 
+  console.log(parameters);
+
   return (
     <div className="space-y-6">
       <h3 className="text-lg font-medium text-gray-900 mb-4">
@@ -122,6 +108,7 @@ export const ParameterConfig = ({
               type="number"
               value={parameters[field.id] || ""}
               onChange={(e) => handleChange(field.id, e.target.value)}
+              suffix={field.suffix}
             />
           )}
 
