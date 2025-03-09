@@ -39,7 +39,7 @@ export const RequesterView = () => {
       <div className="flex justify-between items-start mb-6">
         <div>
           <h2 className="text-2xl font-semibold text-gray-900">
-            Requester Dashboard
+            Reviewer Dashboard
           </h2>
           <p className="text-gray-600">Manage your verification requests</p>
         </div>

@@ -24,10 +24,10 @@ export const ProverDashboard = () => {
     <div className="p-6 bg-gray-50 min-h-full">
       <div className="mb-6">
         <h2 className="text-2xl font-semibold text-gray-900">
-          Prover Dashboard
+          Applicant Dashboard
         </h2>
         <p className="text-gray-600">
-          Manage your verification requests and proofs
+          Manage your incoming verification requests
         </p>
       </div>
       {/* <StatsOverview /> */}

@@ -31,10 +31,10 @@ export const Sidebar = () => {
       <SidebarContent>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton asChild isActive={pathname === "/dashboard"}>
-              <Link href="/dashboard">
+            <SidebarMenuButton asChild isActive={pathname === "/home"}>
+              <Link href="/home">
                 <Home size={20} />
-                <span>Dashboard</span>
+                <span>Home</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
@@ -46,7 +46,7 @@ export const Sidebar = () => {
             >
               <Link href="/prover">
                 <FileText size={20} />
-                <span>Verifications Management</span>
+                <span>Applicant Dashboard</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
@@ -57,7 +57,7 @@ export const Sidebar = () => {
             >
               <Link href="/requester">
                 <ClipboardList size={20} />
-                <span>Request Management</span>
+                <span>Reviewer Dashboard</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
