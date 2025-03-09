@@ -9,6 +9,8 @@ import {
   Download,
   Share2,
   ArrowRight,
+  FilterIcon,
+  SearchIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -19,11 +21,13 @@ import {
   mappingTypeToTitle,
   VerificationStatus,
 } from "@/lib/utils";
+import { useRouter } from "next/navigation";
 interface VerificationDetailProps {
   id: string;
   onBack: () => void;
 }
 export const VerificationDetail = ({ id, onBack }: VerificationDetailProps) => {
+  const router = useRouter();
   const getRequestDetails = useApi({
     key: ["getVerifierDetails", id],
     url: `/verification/sessions/${id}`,
@@ -42,6 +46,8 @@ export const VerificationDetail = ({ id, onBack }: VerificationDetailProps) => {
         return <Clock size={24} className="text-amber-500" />;
       case VerificationStatus.FAILED:
         return <AlertCircle size={24} className="text-red-500" />;
+      case VerificationStatus.REVIEWING:
+        return <SearchIcon size={24} className="text-blue-500" />;
       default:
         return null;
     }
@@ -51,6 +57,8 @@ export const VerificationDetail = ({ id, onBack }: VerificationDetailProps) => {
     switch (status) {
       case VerificationStatus.COMPLETED:
         return "bg-emerald-50 text-emerald-700";
+      case VerificationStatus.REVIEWING:
+        return "bg-blue-50 text-blue-700";
       case VerificationStatus.PENDING:
         return "bg-amber-50 text-amber-700";
       case VerificationStatus.FAILED:
@@ -173,10 +181,13 @@ export const VerificationDetail = ({ id, onBack }: VerificationDetailProps) => {
               <div className={`flex items-center justify-between `}>
                 <span className="text-sm text-gray-600">Status</span>
                 <span
-                  className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusColor(
+                  className={`inline-flex items-center px-2.5 py-0.5 gap-2 rounded-full text-xs font-medium ${getStatusColor(
                     getRequestDetails?.data?.status as VerificationStatus
                   )}`}
                 >
+                  {getIcon(
+                    getRequestDetails?.data?.status as VerificationStatus
+                  )}
                   {getRequestDetails?.data?.status}
                 </span>
               </div>
@@ -186,17 +197,18 @@ export const VerificationDetail = ({ id, onBack }: VerificationDetailProps) => {
           <Card className="bg-white rounded-xl border border-gray-200 p-6">
             <h3 className="text-lg font-medium text-gray-900 mb-4">Actions</h3>
             <div className="space-y-3">
-              <Button className="w-full flex items-center justify-center px-4 py-2 border border-gray-200 rounded-lg text-sm font-medium hover:bg-gray-50">
+              <Button
+                className="w-full flex items-center justify-center px-4 py-2 border border-gray-200 rounded-lg text-sm font-medium"
+                onClick={() => {
+                  router.push(`/prover/verification/verify?id=${id}`);
+                }}
+              >
                 {getRequestDetails?.data?.status ===
-                VerificationStatus.COMPLETED
-                  ? "Download Proof"
+                  VerificationStatus.COMPLETED ||
+                getRequestDetails?.data?.status === VerificationStatus.REVIEWING
+                  ? "View Request"
                   : "Process Request"}
-                {getRequestDetails?.data?.status ===
-                VerificationStatus.COMPLETED ? (
-                  <Download size={16} className="mr-2" />
-                ) : (
-                  <ArrowRight size={16} className="mr-2" />
-                )}
+                <ArrowRight size={16} />
               </Button>
             </div>
           </Card>

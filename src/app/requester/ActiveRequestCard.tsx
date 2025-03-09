@@ -11,6 +11,7 @@ import { Progress } from "@/components/ui/progress";
 import { VerificationStatus } from "@/lib/utils";
 import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 import { Button } from "@/components/ui/button";
+import { useRouter } from "next/navigation";
 
 interface ActiveRequestCardProps {
   title: string;
@@ -31,6 +32,7 @@ export const ActiveRequestCard = ({
   token,
   sessionId,
 }: ActiveRequestCardProps) => {
+  const router = useRouter();
   const { copyToClipboard, isCopied } = useCopyToClipboard();
 
   const getStatusIcon = (status: VerificationStatus) => {
@@ -70,7 +72,10 @@ export const ActiveRequestCard = ({
   };
 
   return (
-    <Card>
+    <Card
+      onClick={() => router.push(`/requester/detail?id=${sessionId}`)}
+      className="cursor-pointer"
+    >
       <div className="flex justify-between items-center">
         <CardHeader className="pb-2">
           <h3 className="font-medium text-gray-900">{title}</h3>

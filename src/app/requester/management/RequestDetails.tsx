@@ -46,17 +46,19 @@ export const RequestDetails = ({ requestId }: RequestDetailsProps) => {
   return (
     <div className="h-full flex flex-col">
       <div className="border-b border-gray-200 bg-white px-6 py-4">
-        <div className="flex justify-between items-start mb-4">
+        <div className="flex justify-start items-start mb-4">
           <div>
-            <h2 className="text-xl font-semibold text-gray-900">
-              Income Verification Request
-            </h2>
+            <div className="flex items-center gap-2">
+              <h2 className="text-xl font-semibold text-gray-900">
+                Income Verification Request
+              </h2>
+              <Badge variant="warning" className="flex items-center">
+                <Clock size={16} className="mr-1" />
+                Pending
+              </Badge>
+            </div>
             <p className="text-sm text-gray-500">Request ID: {requestId}</p>
           </div>
-          <Badge variant="warning" className="flex items-center">
-            <Clock size={16} className="mr-1" />
-            Pending
-          </Badge>
         </div>
         <Tabs value={activeTab} onValueChange={setActiveTab}>
           <TabsList>
