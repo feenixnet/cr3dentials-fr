@@ -39,7 +39,7 @@ export const RequesterView = () => {
       <div className="flex justify-between items-start mb-6">
         <div>
           <h2 className="text-2xl font-semibold text-gray-900">
-            Requester Dashboard
+            Reviewer Dashboard
           </h2>
           <p className="text-gray-600">Manage your verification requests</p>
         </div>
@@ -141,7 +141,7 @@ export const RequesterView = () => {
                   ))}
               </div>
             </TabsContent>
->
+
 
             <TabsContent value="review">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">

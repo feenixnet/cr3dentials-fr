@@ -12,7 +12,7 @@ export const LandingView = () => {
         {/* Logo and Branding */}
         <div className="mb-8 flex items-center justify-center">
           <Image 
-            src="/logo.jpg" 
+            src="/logo.svg" 
             alt="Cr3dentials Logo" 
             width={48} 
             height={48} 
