@@ -28,7 +28,7 @@ export const ReclaimVerification = ({
 }: ReclaimVerificationProps) => {
   const [proofDetails, setProofDetails] = useState<any>(null);
   const searchParams = useSearchParams();
-  const stepIdFromParams = searchParams.get("stepId");
+  const stepIdFromParams = searchParams.get("stepId") || stepId;
 
   const getStepDetails = useApi({
     key: ["getVerifierDetails", stepIdFromParams || ""],
