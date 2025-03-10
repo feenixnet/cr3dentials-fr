@@ -34,6 +34,7 @@ export const ReclaimVerification = ({
     key: ["getVerifierDetails", stepIdFromParams || ""],
     url: `/verification/steps/${stepIdFromParams}`,
     method: "GET",
+    validateParams: () => !stepIdFromParams,
   }).get;
 
   const initialProvingRequest = useApi({
@@ -102,7 +103,6 @@ export const ReclaimVerification = ({
     );
   }
 
-  console.log(getStepDetails?.data);
   return (
     <div className="bg-white">
       <div className="flex justify-between items-start mb-6">

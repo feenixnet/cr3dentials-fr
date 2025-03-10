@@ -22,6 +22,7 @@ export const BankConnection = ({ session, onUpdate }: BankConnectionProps) => {
     key: ["verification", "session", session?.id, "metadata"],
     url: `verification/session/${session?.id}/metadata`,
     method: "POST",
+    validateParams: () => !session?.id,
   }).post;
   const banks = [
     {

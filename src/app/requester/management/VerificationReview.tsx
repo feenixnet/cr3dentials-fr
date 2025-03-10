@@ -39,12 +39,14 @@ export const VerificationReview = ({ request }: VerificationReviewProps) => {
     key: ["approve-session", request?.id],
     method: "POST",
     url: `verification/sessions/${request?.id}/approve`,
+    validateParams: () => !request?.id,
   }).post;
 
   const rejectSessionApi = useApi({
     key: ["reject-session", request?.id],
     method: "POST",
     url: `verification/sessions/${request?.id}/reject`,
+    validateParams: () => !request?.id,
   }).post;
 
   const handleApprove = async () => {

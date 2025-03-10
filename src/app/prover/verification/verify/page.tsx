@@ -24,6 +24,7 @@ const VerificationProcess = () => {
     key: ["getVerifierDetails", id || ""],
     url: `/verification/sessions/${id}`,
     method: "GET",
+    validateParams: () => !id,
   }).get;
 
   const [currentStep, setCurrentStep] = useState(0);

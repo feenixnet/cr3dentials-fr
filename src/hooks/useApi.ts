@@ -34,6 +34,8 @@ interface ApiHookParams {
   method: Method;
   url: string;
   customConfig?: Record<string, unknown>;
+  enabled?: boolean; // Added enabled property for conditional execution
+  validateParams?: () => boolean; // Added validation function
 }
 
 interface ApiResponse<T = unknown> {
@@ -99,8 +101,11 @@ export default function useApi<T = unknown>({
   method,
   url,
   customConfig,
+  enabled = true, // Default to true for backward compatibility
+  validateParams = () => true, // Default validation function that always returns true
 }: ApiHookParams) {
   const queryClient = new QueryClient();
+  const isEnabled = enabled && validateParams();
 
   switch (method) {
     case "GET": {
@@ -128,7 +133,7 @@ export default function useApi<T = unknown>({
           }
         },
         retry: 0,
-        enabled: false,
+        enabled: isEnabled, // Use combined enabled flag
         staleTime: 1000 * 60 * 5, // 5 minutes
         refetchOnWindowFocus: true,
       });
@@ -151,6 +156,11 @@ export default function useApi<T = unknown>({
       });
 
       const safePost = (data: unknown) => {
+        if (!isEnabled) {
+          console.log("API call prevented: validation failed or disabled");
+          return;
+        }
+
         if (!mutation.isPending) {
           mutation.mutate(data);
         }
@@ -173,7 +183,24 @@ export default function useApi<T = unknown>({
           queryClient.invalidateQueries({ queryKey: key });
         },
       });
-      return { put: mutation };
+
+      const safePut = (data: { id: number } & Record<string, unknown>) => {
+        if (!isEnabled) {
+          console.log("API call prevented: validation failed or disabled");
+          return;
+        }
+
+        if (!mutation.isPending) {
+          mutation.mutate(data);
+        }
+      };
+
+      return {
+        put: {
+          ...mutation,
+          mutate: safePut,
+        },
+      };
     }
 
     case "DELETE": {
@@ -184,7 +211,24 @@ export default function useApi<T = unknown>({
           queryClient.invalidateQueries({ queryKey: key });
         },
       });
-      return { delete: mutation };
+
+      const safeDelete = (id: string) => {
+        if (!isEnabled) {
+          console.log("API call prevented: validation failed or disabled");
+          return;
+        }
+
+        if (!mutation.isPending) {
+          mutation.mutate(id);
+        }
+      };
+
+      return {
+        delete: {
+          ...mutation,
+          mutate: safeDelete,
+        },
+      };
     }
 
     default:

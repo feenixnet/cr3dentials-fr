@@ -30,7 +30,7 @@ export const ProofReview = ({ steps, session, onGoBack }: ProofReviewProps) => {
   const searchParams = useSearchParams();
   const id = searchParams.get("id");
   const submitVerification = useApi({
-    key: ["submitVerification", id],
+    key: ["submitVerification", id || ""],
     url: `/verification/submit-chase-verification`,
     method: "POST",
   }).post;

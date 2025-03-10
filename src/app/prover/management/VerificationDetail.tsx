@@ -33,6 +33,7 @@ export const VerificationDetail = ({ id, onBack }: VerificationDetailProps) => {
     key: ["getVerifierDetails", id],
     url: `/verification/sessions/${id}`,
     method: "GET",
+    validateParams: () => !id,
   }).get;
 
   useEffect(() => {

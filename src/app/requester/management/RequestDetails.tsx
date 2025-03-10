@@ -30,6 +30,7 @@ export const RequestDetails = ({ requestId }: RequestDetailsProps) => {
     key: ["getRequestDetails", requestId],
     url: `/verification/sessions/${requestId}`,
     method: "GET",
+    validateParams: () => !requestId,
   }).get;
 
   useEffect(() => {
