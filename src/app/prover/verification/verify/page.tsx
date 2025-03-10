@@ -11,7 +11,7 @@ import { ProofReview } from "../steps/ProofReview";
 import { ArrowLeft, ArrowRight, CheckCircle } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { useSearchParams, useRouter } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import useApi from "@/hooks/useApi";
 import { mappingTypeToTitle, VerificationStatus } from "@/lib/utils";
 import { BankConnection } from "../steps/BankConnection";

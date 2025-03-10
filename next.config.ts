@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
     ignoreDuringBuilds: true,
   },
   experimental: {},
+  output: "standalone",
 };
 
 export default nextConfig;
