@@ -1,3 +1,4 @@
+"use client";
 import React, { useEffect, useState } from "react";
 import {
   Clock,
@@ -11,18 +12,10 @@ import {
 } from "lucide-react";
 import { CommunicationThread } from "./CommunicationThread";
 import { VerificationReview } from "./VerificationReview";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardFooter,
-} from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
 import useApi from "@/hooks/useApi";
 import { formatDate, formatWalletAddress } from "@/lib/utils";
 

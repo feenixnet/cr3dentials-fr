@@ -29,7 +29,6 @@ import {
 } from "@/components/ui/dialog";
 interface VerificationReviewProps {
   request: any;
-  isLoading: boolean;
 }
 
 export const VerificationReview = ({
@@ -38,10 +37,6 @@ export const VerificationReview = ({
 }: VerificationReviewProps) => {
   const [rejectReason, setRejectReason] = useState("");
   const [showRejectModal, setShowRejectModal] = useState(false);
-
-  if (isLoading) {
-    return <div>Loading...</div>;
-  }
 
   const approveSessionApi = useApi({
     key: ["approve-session", request?.id],
