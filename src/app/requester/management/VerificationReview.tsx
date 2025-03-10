@@ -232,9 +232,9 @@ const VerificationItem = ({
       <div>
         <p className="text-sm font-medium text-gray-900">{title}</p>
         <div>
-          {Object.keys(JSON.parse(details)).map((key) => (
+          {Object.entries(details).map(([key, value]) => (
             <p key={key} className="text-sm text-gray-500">
-              {key}: {JSON.parse(details)[key]}
+              {key}: {value}
             </p>
           ))}
         </div>
