@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { RequestDetails } from "../management/RequestDetails";
 
-export default function RequestDetailPage() {
+const RequestDetail = () => {
   const searchParams = useSearchParams();
   const requestId = searchParams.get("id");
 
@@ -17,4 +17,12 @@ export default function RequestDetailPage() {
       <RequestDetails requestId={requestId} />
     </div>
   );
-}
+};
+
+export const RequestDetailPage = () => {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <RequestDetail />
+    </Suspense>
+  );
+};

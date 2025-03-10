@@ -17,7 +17,6 @@ import { mappingTypeToTitle, VerificationStatus } from "@/lib/utils";
 import { BankConnection } from "../steps/BankConnection";
 
 const VerificationProcess = () => {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const id = searchParams.get("id");
   const getRequestDetails = useApi({
