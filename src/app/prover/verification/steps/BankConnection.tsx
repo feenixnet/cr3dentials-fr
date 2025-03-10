@@ -39,10 +39,6 @@ export const BankConnection = ({ session, onUpdate }: BankConnectionProps) => {
 
   const handleBankSelect = async (bankId: string) => {
     setSelectedBank(bankId);
-
-    onUpdate({
-      bankId,
-    });
   };
 
   const handleConnect = async () => {
@@ -50,6 +46,9 @@ export const BankConnection = ({ session, onUpdate }: BankConnectionProps) => {
       metadata: {
         bank: selectedBank,
       },
+    });
+    onUpdate({
+      bankId: selectedBank,
     });
   };
   return (

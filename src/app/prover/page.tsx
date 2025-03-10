@@ -19,7 +19,6 @@ export const ProverDashboard = () => {
     getRequests?.refetch();
   }, []);
 
-  console.log(getRequests?.data);
   return (
     <div className="p-6 bg-gray-50 min-h-full">
       <div className="mb-6">

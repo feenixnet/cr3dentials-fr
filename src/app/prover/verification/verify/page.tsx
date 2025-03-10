@@ -8,7 +8,7 @@ import React, {
 } from "react";
 import { ReclaimVerification } from "../steps/ReclaimVerificaton";
 import { ProofReview } from "../steps/ProofReview";
-import { ArrowLeft, ArrowRight, CheckCircle } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle, Loader2 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useSearchParams } from "next/navigation";
@@ -126,15 +126,22 @@ const VerificationProcess = () => {
           Protocol
         </p>
       </div>
-
-      {/* Progress Steps */}
-      <div className="mb-8">
-        <div className="flex items-center">
-          {steps.map((step: any, index: number) => (
-            <Fragment key={step.id}>
-              <div className="flex items-center">
-                <div
-                  className={`w-8 h-8 rounded-full flex items-center justify-center
+      {getRequestDetails?.isFetching && (
+        <div className="flex items-center justify-center h-full">
+          <Loader2 className="w-4 h-4 animate-spin" />
+          <span className="ml-2">Fetching verification step...</span>
+        </div>
+      )}
+      {!getRequestDetails?.isFetching && (
+        <>
+          {/* Progress Steps */}
+          <div className="mb-8">
+            <div className="flex items-center">
+              {steps.map((step: any, index: number) => (
+                <Fragment key={step.id}>
+                  <div className="flex items-center">
+                    <div
+                      className={`w-8 h-8 rounded-full flex items-center justify-center
                     ${
                       isStepComplete(step)
                         ? "bg-emerald-600 text-white"
@@ -142,29 +149,34 @@ const VerificationProcess = () => {
                         ? "bg-blue-600 text-white"
                         : "bg-gray-200 text-gray-600"
                     }`}
-                >
-                  {isStepComplete(step) ? <CheckCircle size={16} /> : index + 1}
-                </div>
-                <span className="ml-2 text-sm font-medium text-gray-900">
-                  {step.stepType
-                    ? mappingTypeToTitle[
-                        step.stepType as keyof typeof mappingTypeToTitle
-                      ]
-                    : step.title}
-                </span>
-              </div>
-              {index < steps.length && (
-                <div className="flex-1 h-px bg-gray-200 mx-4" />
-              )}
-            </Fragment>
-          ))}
-        </div>
-      </div>
+                    >
+                      {isStepComplete(step) ? (
+                        <CheckCircle size={16} />
+                      ) : (
+                        index + 1
+                      )}
+                    </div>
+                    <span className="ml-2 text-sm font-medium text-gray-900">
+                      {step.stepType
+                        ? mappingTypeToTitle[
+                            step.stepType as keyof typeof mappingTypeToTitle
+                          ]
+                        : step.title}
+                    </span>
+                  </div>
+                  {index < steps.length && (
+                    <div className="flex-1 h-px bg-gray-200 mx-4" />
+                  )}
+                </Fragment>
+              ))}
+            </div>
+          </div>
 
-      {/* Step Content */}
-      <Card className="mb-6">
-        <CardContent className="p-6">{renderStep()}</CardContent>
-      </Card>
+          <Card className="mb-6">
+            <CardContent className="p-6">{renderStep()}</CardContent>
+          </Card>
+        </>
+      )}
     </div>
   );
 };
