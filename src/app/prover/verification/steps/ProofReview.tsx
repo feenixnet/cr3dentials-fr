@@ -44,7 +44,7 @@ export const ProofReview = ({ steps, session, onGoBack }: ProofReviewProps) => {
   };
   const getProofDetails = (proofData: any) => {
     if (!proofData) return {};
-    const proof = JSON.parse(proofData);
+    const proof = proofData;
     if (!Array.isArray(proof)) {
       if (proof.publicData) {
         const totalAmount = proof.publicData.reduce(

@@ -131,7 +131,7 @@ export const VerificationDetail = ({ id, onBack }: VerificationDetailProps) => {
                     </h4>
                   </div>
                   <div className="space-y-2">
-                    {Object.keys(JSON.parse(step.parameters)).map((subKey) => (
+                    {Object.keys(step.parameters).map((subKey) => (
                       <div
                         key={subKey}
                         className="flex justify-between text-sm"
@@ -140,7 +140,7 @@ export const VerificationDetail = ({ id, onBack }: VerificationDetailProps) => {
                           {subKey.charAt(0).toUpperCase() + subKey.slice(1)}:
                         </span>
                         <span className="text-gray-900">
-                          {String(JSON.parse(step.parameters)[subKey])}
+                          {String(step.parameters[subKey])}
                         </span>
                       </div>
                     ))}
