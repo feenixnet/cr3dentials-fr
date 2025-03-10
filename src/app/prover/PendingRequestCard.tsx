@@ -1,5 +1,15 @@
 import React, { Suspense } from "react";
-import { Clock, AlertCircle, CheckCircle } from "lucide-react";
+import {
+  Clock,
+  AlertCircle,
+  CheckCircle,
+  Activity,
+  Power,
+  XCircle,
+  Eye,
+  Loader2,
+  Cog,
+} from "lucide-react";
 import {
   calculateTimeLeft,
   mappingTypeToTitle,
@@ -18,6 +28,7 @@ interface PendingRequestCardProps {
   requester: string;
   deadline: string;
   steps: Step[];
+  requestStatus: VerificationStatus;
 }
 export const PendingRequestCard = ({
   id,
@@ -25,6 +36,7 @@ export const PendingRequestCard = ({
   requester,
   deadline,
   steps,
+  requestStatus,
 }: PendingRequestCardProps) => {
   const router = useRouter();
   const getStepIcon = (status: VerificationStatus) => {
@@ -39,16 +51,83 @@ export const PendingRequestCard = ({
     }
   };
 
+  const getSessionStatusInfo = (status: SessionStatus) => {
+    switch (status) {
+      case "VERIFIED":
+        return {
+          icon: <CheckCircle size={14} />,
+          color: "text-emerald-600 bg-emerald-50",
+          label: "Verified",
+        };
+      case "PENDING":
+        return {
+          icon: <Clock size={14} />,
+          color: "text-amber-600 bg-amber-50",
+          label: "Pending",
+        };
+      case "REJECTED":
+        return {
+          icon: <XCircle size={14} />,
+          color: "text-red-600 bg-red-50",
+          label: "Rejected",
+        };
+      case "REVIEWING":
+        return {
+          icon: <Eye size={14} />,
+          color: "text-purple-600 bg-purple-50",
+          label: "Under Review",
+        };
+      case "COMPLETED":
+        return {
+          icon: <CheckCircle size={14} />,
+          color: "text-emerald-600 bg-emerald-50",
+          label: "Completed",
+        };
+
+      case "FAILED":
+        return {
+          icon: <XCircle size={14} />,
+          color: "text-red-600 bg-red-50",
+          label: "Failed",
+        };
+
+      case "PROCESSING":
+        return {
+          icon: <Cog size={14} className="animate-spin" />,
+          color: "text-blue-600 bg-blue-50",
+          label: "Processing",
+        };
+      default:
+        return {
+          icon: <Activity size={14} />,
+          color: "text-gray-600 bg-gray-50",
+          label: "Unknown",
+        };
+    }
+  };
+  const sessionStatusInfo = getSessionStatusInfo(requestStatus);
+
   const shouldBeginVerification = React.useMemo(
     () => !steps.every((step) => step.status === VerificationStatus.VERIFIED),
     [steps]
   );
   return (
-    <Card className="bg-white rounded-xl border border-gray-200 p-4 hover:shadow-lg transition-shadow">
+    <Card
+      className="bg-white rounded-xl border border-gray-200 p-4 hover:shadow-lg transition-shadow"
+      onClick={() => router.push(`/prover/detail?id=${id}`)}
+    >
       <div className="flex justify-between items-start mb-3">
         <div>
           <h3 className="font-medium text-gray-900">{type}</h3>
           <p className="text-sm text-gray-500">From {requester}</p>
+        </div>
+        <div className="flex flex-col items-end gap-2">
+          <span
+            className={`px-2 py-1 rounded-full text-xs font-medium flex items-center gap-1 ${sessionStatusInfo.color}`}
+          >
+            {sessionStatusInfo.icon}
+            {sessionStatusInfo.label}
+          </span>
         </div>
       </div>
       <div className="space-y-3 mb-4">
