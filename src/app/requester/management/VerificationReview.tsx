@@ -1,10 +1,11 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   FileText,
   CheckCircle,
   XCircle,
   AlertCircle,
   Download,
+  AlertTriangle,
 } from "lucide-react";
 import {
   Card,
@@ -16,9 +17,16 @@ import {
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
 import { VerificationStatus } from "@/lib/utils";
-
+import useApi from "@/hooks/useApi";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 interface VerificationReviewProps {
   request: any;
   isLoading: boolean;
@@ -28,9 +36,37 @@ export const VerificationReview = ({
   request,
   isLoading,
 }: VerificationReviewProps) => {
+  const [rejectReason, setRejectReason] = useState("");
+  const [showRejectModal, setShowRejectModal] = useState(false);
+
   if (isLoading) {
     return <div>Loading...</div>;
   }
+
+  const approveSessionApi = useApi({
+    key: ["approve-session", request?.id],
+    method: "POST",
+    url: `verification/sessions/${request?.id}/approve`,
+  }).post;
+
+  const rejectSessionApi = useApi({
+    key: ["reject-session", request?.id],
+    method: "POST",
+    url: `verification/sessions/${request?.id}/reject`,
+  }).post;
+
+  const handleApprove = async () => {
+    await approveSessionApi?.mutateAsync({});
+  };
+
+  const handleReject = async () => {
+    setShowRejectModal(false);
+    setRejectReason("");
+    await rejectSessionApi?.mutateAsync({
+      rejectReason,
+    });
+  };
+
   return (
     <div className="space-y-6">
       <Card key={request?.id}>
@@ -69,15 +105,71 @@ export const VerificationReview = ({
 
       {/* Actions */}
       <div className="flex items-center justify-end space-x-3">
-        <Button variant="outline">Request More Information</Button>
-        <Button variant="destructive">Reject</Button>
+        <Button
+          variant="destructive"
+          onClick={() => setShowRejectModal(true)}
+          disabled={rejectSessionApi?.isPending}
+          isLoading={rejectSessionApi?.isPending}
+        >
+          {rejectSessionApi?.isPending ? "Rejecting..." : "Reject"}
+        </Button>
         <Button
           variant="default"
           className="bg-emerald-600 hover:bg-emerald-700"
+          onClick={handleApprove}
+          disabled={approveSessionApi?.isPending}
+          isLoading={approveSessionApi?.isPending}
         >
-          Approve
+          {approveSessionApi?.isPending ? "Approving..." : "Approve"}
         </Button>
       </div>
+      <Dialog open={showRejectModal} onOpenChange={setShowRejectModal}>
+        <DialogContent>
+          <DialogHeader>
+            <div className="flex items-center space-x-3 text-red-600">
+              <AlertTriangle size={24} />
+              <DialogTitle>Reject Verification</DialogTitle>
+            </div>
+            <DialogDescription className="bg-red-50 border border-red-100 rounded-lg p-4 mt-4">
+              This action cannot be undone. The prover will be notified and will
+              need to submit a new verification request.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4 py-4">
+            <div>
+              <label
+                htmlFor="rejectReason"
+                className="block text-sm font-medium text-gray-700 mb-2"
+              >
+                Reason for Rejection
+              </label>
+              <Textarea
+                id="rejectReason"
+                rows={4}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-red-500 focus:border-red-500"
+                placeholder="Please provide a detailed reason for rejection..."
+                value={rejectReason}
+                onChange={(e: any) => setRejectReason(e.target.value)}
+              />
+            </div>
+          </div>
+          <DialogFooter>
+            <button
+              onClick={() => setShowRejectModal(false)}
+              className="px-4 py-2 border border-gray-200 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50"
+            >
+              Cancel
+            </button>
+            <button
+              onClick={handleReject}
+              disabled={!rejectReason.trim()}
+              className="px-4 py-2 bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700 disabled:bg-red-300 disabled:cursor-not-allowed ml-2"
+            >
+              Confirm Rejection
+            </button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };

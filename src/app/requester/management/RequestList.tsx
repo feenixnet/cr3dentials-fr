@@ -59,6 +59,7 @@ export const RequestList = ({
   const getStatusIcon = (status: VerificationStatus) => {
     switch (status) {
       case VerificationStatus.VERIFIED:
+      case VerificationStatus.COMPLETED:
         return <CheckCircle size={16} className="text-emerald-500" />;
       case VerificationStatus.PENDING:
         return <Clock size={16} className="text-amber-500" />;
@@ -72,6 +73,7 @@ export const RequestList = ({
   const getStatusBadgeVariant = (status: VerificationStatus) => {
     switch (status) {
       case VerificationStatus.VERIFIED:
+      case VerificationStatus.COMPLETED:
         return "success";
       case VerificationStatus.PENDING:
         return "warning";
