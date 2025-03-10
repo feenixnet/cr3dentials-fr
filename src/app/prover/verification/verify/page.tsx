@@ -18,10 +18,10 @@ import { BankConnection } from "../steps/BankConnection";
 
 const VerificationProcess = () => {
   const searchParams = useSearchParams();
-  const id = searchParams.get("id");
+  const id = searchParams.get("sessionId");
   const stepId = searchParams.get("stepId");
   const getRequestDetails = useApi({
-    key: ["getVerifierDetails", id],
+    key: ["getVerifierDetails", id || ""],
     url: `/verification/sessions/${id}`,
     method: "GET",
   }).get;

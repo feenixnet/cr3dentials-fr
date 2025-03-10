@@ -14,7 +14,7 @@ import useApi from "@/hooks/useApi";
 import { usePoll } from "@/hooks/use-poll";
 import { Button } from "@/components/ui/button";
 import { Proof } from "@reclaimprotocol/js-sdk";
-
+import { useSearchParams } from "next/navigation";
 interface ReclaimVerificationProps {
   stepId: string;
   proofType: string;
@@ -27,15 +27,17 @@ export const ReclaimVerification = ({
   onComplete,
 }: ReclaimVerificationProps) => {
   const [proofDetails, setProofDetails] = useState<any>(null);
+  const searchParams = useSearchParams();
+  const stepIdFromParams = searchParams.get("stepId");
 
   const getStepDetails = useApi({
-    key: ["getVerifierDetails", stepId],
-    url: `/verification/steps/${stepId}`,
+    key: ["getVerifierDetails", stepIdFromParams || ""],
+    url: `/verification/steps/${stepIdFromParams}`,
     method: "GET",
   }).get;
 
   const initialProvingRequest = useApi({
-    key: ["initialProvingRequest", stepId],
+    key: ["initialProvingRequest", stepIdFromParams || ""],
     url: `/verification/initiate-chase-verification`,
     method: "POST",
   }).post;

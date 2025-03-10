@@ -31,10 +31,7 @@ interface VerificationReviewProps {
   request: any;
 }
 
-export const VerificationReview = ({
-  request,
-  isLoading,
-}: VerificationReviewProps) => {
+export const VerificationReview = ({ request }: VerificationReviewProps) => {
   const [rejectReason, setRejectReason] = useState("");
   const [showRejectModal, setShowRejectModal] = useState(false);
 

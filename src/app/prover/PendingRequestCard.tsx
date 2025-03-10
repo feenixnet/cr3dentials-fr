@@ -151,7 +151,9 @@ export const PendingRequestCard = ({
         </div>
         {shouldBeginVerification && (
           <Button
-            onClick={() => router.push(`/prover/verification/verify?id=${id}`)}
+            onClick={() =>
+              router.push(`/prover/verification/verify?sessionId=${id}`)
+            }
             className="px-3 py-1 text-sm font-medium"
           >
             Begin Verification
