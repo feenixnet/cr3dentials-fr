@@ -58,8 +58,8 @@ export const CreateVerificationRequest = () => {
         data: "",
         type: "",
       },
-      verifierFirstName: "",
-      verifierLastName: "",
+      applicantFirstName: "",
+      applicantLastName: "",
     },
   });
   const updateFormData = (field: string, value: any) => {
@@ -89,8 +89,8 @@ export const CreateVerificationRequest = () => {
           instructions: formData.proverInfo.instructions,
           title: verificationType?.title,
           description: verificationType?.description,
-          verifierFirstName: formData.proverInfo.verifierFirstName,
-          verifierLastName: formData.proverInfo.verifierLastName,
+          applicantFirstName: formData.proverInfo.applicantFirstName,
+          applicantLastName: formData.proverInfo.applicantLastName,
         },
       });
       router.push(`/requester`);
