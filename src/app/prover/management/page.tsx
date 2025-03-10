@@ -122,7 +122,9 @@ export const VerificationList = () => {
       {/* Verifications List */}
       <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
         <div className="divide-y divide-gray-200">
-          {getRequests?.data?.verifierSessions.map((verification: any) => (
+          {(
+            getRequests?.data && (getRequests?.data as any)?.verifierSessions
+          )?.map((verification: any) => (
             <div
               key={verification.id}
               onClick={() => setSelectedVerification(verification.id)}
