@@ -60,12 +60,12 @@ export const ReviewSubmit = ({ formData }: ReviewSubmitProps) => {
                 formData.proverInfo?.verifierData.data,
             },
             {
-              label: "Verifier First Name",
-              value: formData.proverInfo?.verifierFirstName,
+              label: "Applicant First Name",
+              value: formData.proverInfo?.applicantFirstName,
             },
             {
-              label: "Verifier Last Name",
-              value: formData.proverInfo?.verifierLastName,
+              label: "Applicant Last Name",
+              value: formData.proverInfo?.applicantLastName,
             },
             {
               label: "Expiration",

@@ -218,21 +218,21 @@ export const ProverInfo = ({ proverInfo, onChange }: ProverInfoProps) => {
           )}
         </div>
         <div className="space-y-2">
-          <Label htmlFor="expiration">Verifier Last Name</Label>
+          <Label htmlFor="expiration">Applicant Last Name</Label>
           <Input
             id="expiration"
             type="text"
-            value={proverInfo.verifierLastName || ""}
-            onChange={(e) => handleChange("verifierLastName", e.target.value)}
+            value={proverInfo.applicantLastName || ""}
+            onChange={(e) => handleChange("applicantLastName", e.target.value)}
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="expiration">Verifier First Name</Label>
+          <Label htmlFor="expiration">Applicant First Name</Label>
           <Input
             id="expiration"
             type="text"
-            value={proverInfo.verifierFirstName || ""}
-            onChange={(e) => handleChange("verifierFirstName", e.target.value)}
+            value={proverInfo.applicantFirstName || ""}
+            onChange={(e) => handleChange("applicantFirstName", e.target.value)}
           />
         </div>
         <div className="space-y-2">
