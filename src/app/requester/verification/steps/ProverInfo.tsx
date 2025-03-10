@@ -19,6 +19,7 @@ import { Command } from "@/components/ui/command";
 import useApi from "@/hooks/useApi";
 import { cn } from "@/lib/utils";
 import { debounce } from "lodash";
+import { validateInputString } from "@/lib/string-validator";
 
 interface ProverInfoProps {
   proverInfo: any;
@@ -137,7 +138,10 @@ export const ProverInfo = ({ proverInfo, onChange }: ProverInfoProps) => {
           {manualInput ? (
             <Input
               onChange={(e) =>
-                handleChange("verifierData", e.target.value.trim())
+                handleChange("verifierData", {
+                  data: e.target.value.trim(),
+                  type: validateInputString(e.target.value.trim()).type,
+                })
               }
               placeholder="Enter email, wallet address, or phone number"
               className="w-full"

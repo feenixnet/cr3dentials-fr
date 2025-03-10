@@ -48,12 +48,16 @@ export const ReviewSubmit = ({ formData }: ReviewSubmitProps) => {
                   ? "Email"
                   : formData.proverInfo?.prover?.walletAddress
                   ? "Wallet Address"
+                  : formData.proverInfo?.verifierData.type === "email"
+                  ? "Email"
+                  : formData.proverInfo?.verifierData.type === "phone"
+                  ? "Phone Number"
                   : "Verifier Data"
                 : "Verifier Data",
               value:
                 formData.proverInfo?.prover?.email ||
                 formData.proverInfo?.prover?.walletAddress ||
-                formData.proverInfo?.verifierData,
+                formData.proverInfo?.verifierData.data,
             },
             {
               label: "Verifier First Name",

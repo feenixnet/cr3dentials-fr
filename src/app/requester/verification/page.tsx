@@ -54,7 +54,10 @@ export const CreateVerificationRequest = () => {
       },
       expiration: "",
       instructions: "",
-      verifierData: "",
+      verifierData: {
+        data: "",
+        type: "",
+      },
       verifierFirstName: "",
       verifierLastName: "",
     },
@@ -110,13 +113,12 @@ export const CreateVerificationRequest = () => {
     if (currentStep === 2) {
       return (
         (formData.proverInfo.prover.id === "" &&
-          formData.proverInfo.verifierData === "") ||
+          formData.proverInfo.verifierData.data === "") ||
         formData.proverInfo.expiration === ""
       );
     }
     return false;
   }, [currentStep, formData]);
-  console.log(formData);
   const renderStep = () => {
     switch (currentStep) {
       case 0:
