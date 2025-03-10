@@ -47,7 +47,7 @@ export const ReclaimVerification = ({
 
   useEffect(() => {
     if (getStepDetails?.data?.status === VerificationStatus.VERIFIED) {
-      const proof = JSON.parse(getStepDetails?.data?.proofData);
+      const proof = getStepDetails?.data?.proofData;
       if (!Array.isArray(proof)) {
         if (proof.publicData) {
           const totalAmount = proof.publicData.reduce(

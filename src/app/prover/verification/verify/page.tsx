@@ -15,6 +15,7 @@ import { useSearchParams } from "next/navigation";
 import useApi from "@/hooks/useApi";
 import { mappingTypeToTitle, VerificationStatus } from "@/lib/utils";
 import { BankConnection } from "../steps/BankConnection";
+import { usePoll } from "@/hooks/use-poll";
 
 const VerificationProcess = () => {
   const searchParams = useSearchParams();
@@ -117,6 +118,7 @@ const VerificationProcess = () => {
         return false;
     }
   };
+  usePoll(() => getRequestDetails?.refetch(), 4000, true);
 
   const canProceed = () => {
     if (currentStep === steps.length - 1) return true;
@@ -134,22 +136,22 @@ const VerificationProcess = () => {
           Protocol
         </p>
       </div>
-      {getRequestDetails?.isFetching && (
+      {/* {getRequestDetails?.isFetching && (
         <div className="flex items-center justify-center h-full">
           <Loader2 className="w-4 h-4 animate-spin" />
           <span className="ml-2">Fetching verification step...</span>
         </div>
       )}
       {!getRequestDetails?.isFetching && (
-        <>
-          {/* Progress Steps */}
-          <div className="mb-8">
-            <div className="flex items-center">
-              {steps.map((step: any, index: number) => (
-                <Fragment key={step.id}>
-                  <div className="flex items-center">
-                    <div
-                      className={`w-8 h-8 rounded-full flex items-center justify-center
+        <> */}
+      {/* Progress Steps */}
+      <div className="mb-8">
+        <div className="flex items-center">
+          {steps.map((step: any, index: number) => (
+            <Fragment key={step.id}>
+              <div className="flex items-center">
+                <div
+                  className={`w-8 h-8 rounded-full flex items-center justify-center
                     ${
                       isStepComplete(step)
                         ? "bg-emerald-600 text-white"
@@ -157,34 +159,30 @@ const VerificationProcess = () => {
                         ? "bg-blue-600 text-white"
                         : "bg-gray-200 text-gray-600"
                     }`}
-                    >
-                      {isStepComplete(step) ? (
-                        <CheckCircle size={16} />
-                      ) : (
-                        index + 1
-                      )}
-                    </div>
-                    <span className="ml-2 text-sm font-medium text-gray-900">
-                      {step.stepType
-                        ? mappingTypeToTitle[
-                            step.stepType as keyof typeof mappingTypeToTitle
-                          ]
-                        : step.title}
-                    </span>
-                  </div>
-                  {index < steps.length && (
-                    <div className="flex-1 h-px bg-gray-200 mx-4" />
-                  )}
-                </Fragment>
-              ))}
-            </div>
-          </div>
+                >
+                  {isStepComplete(step) ? <CheckCircle size={16} /> : index + 1}
+                </div>
+                <span className="ml-2 text-sm font-medium text-gray-900">
+                  {step.stepType
+                    ? mappingTypeToTitle[
+                        step.stepType as keyof typeof mappingTypeToTitle
+                      ]
+                    : step.title}
+                </span>
+              </div>
+              {index < steps.length && (
+                <div className="flex-1 h-px bg-gray-200 mx-4" />
+              )}
+            </Fragment>
+          ))}
+        </div>
+      </div>
 
-          <Card className="mb-6">
-            <CardContent className="p-6">{renderStep()}</CardContent>
-          </Card>
-        </>
-      )}
+      <Card className="mb-6">
+        <CardContent className="p-6">{renderStep()}</CardContent>
+      </Card>
+      {/* </>
+      )} */}
     </div>
   );
 };
