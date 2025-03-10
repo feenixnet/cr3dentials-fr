@@ -1,5 +1,5 @@
 "use client";
-
+export const dynamicParams = false;
 import React, { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { RequestDetails } from "../management/RequestDetails";
