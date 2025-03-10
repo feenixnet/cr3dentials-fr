@@ -19,6 +19,7 @@ import { BankConnection } from "../steps/BankConnection";
 const VerificationProcess = () => {
   const searchParams = useSearchParams();
   const id = searchParams.get("id");
+  const stepId = searchParams.get("stepId");
   const getRequestDetails = useApi({
     key: ["getVerifierDetails", id],
     url: `/verification/sessions/${id}`,
@@ -47,6 +48,12 @@ const VerificationProcess = () => {
       },
     ];
   }, [getRequestDetails?.data]);
+
+  useEffect(() => {
+    if (stepId) {
+      setCurrentStep(steps.findIndex((step) => step.id === stepId));
+    }
+  }, [stepId, steps]);
 
   const handleNext = () => {
     setCurrentStep((prev) => Math.min(prev + 1, steps.length - 1));
