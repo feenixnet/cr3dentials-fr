@@ -44,7 +44,7 @@ export const ReclaimVerification = ({
     method: "POST",
   }).post;
 
-  usePoll(() => getStepDetails?.refetch(), 4000, true);
+  usePoll(() => getStepDetails?.refetch(), 10000, true);
 
   useEffect(() => {
     if (getStepDetails?.data?.status === VerificationStatus.VERIFIED) {

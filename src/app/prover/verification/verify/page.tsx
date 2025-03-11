@@ -112,7 +112,7 @@ const VerificationProcess = () => {
         return false;
     }
   };
-  usePoll(() => getRequestDetails?.refetch(), 4000, true);
+  usePoll(() => getRequestDetails?.refetch(), 10000, true);
 
   const canProceed = () => {
     if (currentStep === steps.length - 1) return true;
