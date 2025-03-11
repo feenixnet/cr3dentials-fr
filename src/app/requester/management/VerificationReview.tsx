@@ -86,20 +86,23 @@ export const VerificationReview = ({
         </CardContent>
       </Card>
 
-      <MonthlyIncomeVerification
-        transactions={
-          request?.verificationSteps.find(
-            (step: any) => step.stepType === VerificationStepType.BANK_INCOME
-          )?.proofData?.publicData
-        }
-        minimumAmount={
-          Number(
+      {request?.status === VerificationStatus.REVIEWING && (
+        <MonthlyIncomeVerification
+          transactions={
             request?.verificationSteps.find(
               (step: any) => step.stepType === VerificationStepType.BANK_INCOME
-            )?.parameters?.minAmount
-          ) ?? 0
-        }
-      />
+            )?.proofData?.publicData
+          }
+          minimumAmount={
+            Number(
+              request?.verificationSteps.find(
+                (step: any) =>
+                  step.stepType === VerificationStepType.BANK_INCOME
+              )?.parameters?.minAmount
+            ) ?? 0
+          }
+        />
+      )}
 
       {/* Actions */}
       <div className="flex items-center justify-end space-x-3">
