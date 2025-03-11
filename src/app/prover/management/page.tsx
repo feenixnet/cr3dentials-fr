@@ -8,6 +8,7 @@ import {
   Clock,
   AlertCircle,
   ArrowRight,
+  Loader2,
 } from "lucide-react";
 import { VerificationDetail } from "./VerificationDetail";
 import { Button } from "@/components/ui/button";
@@ -121,50 +122,58 @@ export const VerificationList = () => {
       </div>
       {/* Verifications List */}
       <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
-        <div className="divide-y divide-gray-200">
-          {(
-            getRequests?.data && (getRequests?.data as any)?.verifierSessions
-          )?.map((verification: any) => (
-            <div
-              key={verification.id}
-              onClick={() => setSelectedVerification(verification.id)}
-              className="p-4 hover:bg-gray-50 transition-colors cursor-pointer"
-            >
-              <div className="flex items-start justify-between mb-2">
-                <div>
-                  <h3 className="text-lg font-medium text-gray-900">
-                    {verification.title}
-                  </h3>
-                  <p className="text-sm text-gray-500">
-                    Requested by{" "}
-                    {verification.requester.email ||
-                      formatWalletAddress(verification.requester.walletAddress)}
-                  </p>
-                </div>
-                <span
-                  className={`flex items-center px-3 py-1 rounded-full text-sm font-medium ${getStatusColor(
-                    verification.status as VerificationStatus
-                  )}`}
-                >
-                  {getStatusIcon(verification.status as VerificationStatus)}
-                  <span className="ml-2">
-                    {verification.status.charAt(0).toUpperCase() +
-                      verification.status.slice(1)}
+        {getRequests?.isFetching ? (
+          <div className="flex items-center justify-center h-full">
+            <Loader2 className="animate-spin" />
+          </div>
+        ) : (
+          <div className="divide-y divide-gray-200">
+            {(
+              getRequests?.data && (getRequests?.data as any)?.verifierSessions
+            )?.map((verification: any) => (
+              <div
+                key={verification.id}
+                onClick={() => setSelectedVerification(verification.id)}
+                className="p-4 hover:bg-gray-50 transition-colors cursor-pointer"
+              >
+                <div className="flex items-start justify-between mb-2">
+                  <div>
+                    <h3 className="text-lg font-medium text-gray-900">
+                      {verification.title}
+                    </h3>
+                    <p className="text-sm text-gray-500">
+                      Requested by{" "}
+                      {verification.requester.email ||
+                        formatWalletAddress(
+                          verification.requester.walletAddress
+                        )}
+                    </p>
+                  </div>
+                  <span
+                    className={`flex items-center px-3 py-1 rounded-full text-sm font-medium ${getStatusColor(
+                      verification.status as VerificationStatus
+                    )}`}
+                  >
+                    {getStatusIcon(verification.status as VerificationStatus)}
+                    <span className="ml-2">
+                      {verification.status.charAt(0).toUpperCase() +
+                        verification.status.slice(1)}
+                    </span>
                   </span>
-                </span>
-              </div>
-              <div className="flex items-center justify-between text-sm text-gray-500">
-                <div className="flex items-center space-x-4">
-                  <span>Submitted: {formatDate(verification.createdAt)}</span>
-                  <span>Deadline: {formatDate(verification.expiresAt)}</span>
                 </div>
-                <div className="flex items-center gap-2 text-blue-600 hover:text-blue-700 font-medium">
-                  View Details <ArrowRight size={16} className="ml-1" />
+                <div className="flex items-center justify-between text-sm text-gray-500">
+                  <div className="flex items-center space-x-4">
+                    <span>Submitted: {formatDate(verification.createdAt)}</span>
+                    <span>Deadline: {formatDate(verification.expiresAt)}</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-blue-600 hover:text-blue-700 font-medium">
+                    View Details <ArrowRight size={16} className="ml-1" />
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

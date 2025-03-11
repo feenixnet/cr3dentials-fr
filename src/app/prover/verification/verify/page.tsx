@@ -74,6 +74,7 @@ const VerificationProcess = () => {
         return (
           <BankConnection
             session={getRequestDetails?.data}
+            isLoading={getRequestDetails?.isFetching}
             onUpdate={() => setCurrentStep((prev) => prev + 1)}
           />
         );
@@ -83,6 +84,7 @@ const VerificationProcess = () => {
             session={getRequestDetails?.data}
             steps={steps}
             onGoBack={handleBack}
+            isLoading={getRequestDetails?.isFetching}
           />
         );
       default:
@@ -91,6 +93,7 @@ const VerificationProcess = () => {
             stepId={steps[currentStep]?.id}
             proofType={steps[currentStep]?.stepType}
             onComplete={() => setCurrentStep((prev) => prev + 1)}
+            isLoading={getRequestDetails?.isFetching}
           />
         );
     }
