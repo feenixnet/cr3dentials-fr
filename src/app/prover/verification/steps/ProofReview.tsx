@@ -28,7 +28,7 @@ interface ProofReviewProps {
 export const ProofReview = ({ steps, session, onGoBack }: ProofReviewProps) => {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const id = searchParams.get("id");
+  const id = searchParams.get("sessionId");
   const submitVerification = useApi({
     key: ["submitVerification", id || ""],
     url: `/verification/submit-chase-verification`,

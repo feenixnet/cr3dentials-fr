@@ -178,13 +178,13 @@ export const ReclaimVerification = ({
           </div>
 
           <div className="text-center">
-            <button
-              onClick={() => onComplete(proofDetails)}
+            <Button
+              onClick={onComplete}
               className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
             >
               Continue
               <ArrowRight size={16} className="ml-2" />
-            </button>
+            </Button>
           </div>
         </div>
       )}
@@ -199,12 +199,12 @@ export const ReclaimVerification = ({
             We couldn't complete the verification. Please try again or contact
             support.
           </p>
-          <button
+          <Button
             onClick={startVerification}
             className="w-full py-2 bg-gray-100 text-gray-600 rounded-lg hover:bg-gray-200"
           >
             Try Again
-          </button>
+          </Button>
         </div>
       )}
 
