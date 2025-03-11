@@ -102,6 +102,7 @@ export const ReclaimVerification = ({
     );
   }
 
+  console.log(proofDetails);
   return (
     <div className="bg-white">
       <div className="flex justify-between items-start mb-6">
@@ -164,8 +165,20 @@ export const ReclaimVerification = ({
             <h4 className="text-sm font-medium text-gray-900 mb-3">
               Proof Details
             </h4>
-            {proofDetails && proofDetails.publicData && (
-              <IncomeDetails transactions={proofDetails.publicData} />
+            {proofDetails && !Array.isArray(proofDetails) && (
+              <div className="space-y-2">
+                {Object.entries(proofDetails).map(
+                  ([key, value]: [string, any]) => (
+                    <div key={key} className="flex justify-between text-sm">
+                      <span className="text-gray-600">{key}:</span>
+                      <span className="text-gray-900">{String(value)}</span>
+                    </div>
+                  )
+                )}
+              </div>
+            )}
+            {Array.isArray(proofDetails) && proofDetails.length > 0 && (
+              <IncomeDetails transactions={proofDetails} />
             )}
           </div>
 
