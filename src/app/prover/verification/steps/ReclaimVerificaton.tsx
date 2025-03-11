@@ -15,6 +15,7 @@ import { usePoll } from "@/hooks/use-poll";
 import { Button } from "@/components/ui/button";
 import { Proof } from "@reclaimprotocol/js-sdk";
 import { useSearchParams } from "next/navigation";
+import { IncomeDetails } from "../../components/IncomeDetail";
 interface ReclaimVerificationProps {
   stepId: string;
   proofType: string;
@@ -50,13 +51,11 @@ export const ReclaimVerification = ({
       const proof = getStepDetails?.data?.proofData;
       if (!Array.isArray(proof)) {
         if (proof.publicData) {
-          const totalAmount = proof.publicData.reduce(
-            (acc: number, item: any) => acc + item.transactionAmount,
-            0
-          );
-          setProofDetails({
-            totalAmount,
-          });
+          // const totalAmount = proof.publicData.reduce(
+          //   (acc: number, item: any) => acc + item.transactionAmount,
+          //   0
+          // );
+          setProofDetails(proof.publicData);
           return;
         }
         const context = proof.claimData.context;
@@ -156,24 +155,17 @@ export const ReclaimVerification = ({
         <div className="space-y-4">
           <div className="flex items-center text-emerald-600 bg-emerald-50 rounded-lg p-4">
             <CheckCircle size={20} className="mr-2" />
-            <span className="text-sm font-medium">Verification Successful</span>
+            <span className="text-sm font-medium">
+              Verification Completed Successfully
+            </span>
           </div>
 
           <div className="border border-gray-200 rounded-lg p-4">
             <h4 className="text-sm font-medium text-gray-900 mb-3">
               Proof Details
             </h4>
-            {proofDetails && (
-              <div className="space-y-2">
-                {Object.entries(proofDetails).map(
-                  ([key, value]: [string, any]) => (
-                    <div key={key} className="flex justify-between text-sm">
-                      <span className="text-gray-600">{key}:</span>
-                      <span className="text-gray-900">{String(value)}</span>
-                    </div>
-                  )
-                )}
-              </div>
+            {proofDetails && proofDetails.publicData && (
+              <IncomeDetails transactions={proofDetails.publicData} />
             )}
           </div>
 

@@ -23,6 +23,7 @@ import {
   VerificationStatus,
 } from "@/lib/utils";
 import { useRouter } from "next/navigation";
+import { IncomeDetails } from "../components/IncomeDetail";
 interface VerificationDetailProps {
   id: string;
   onBack: () => void;
@@ -57,6 +58,7 @@ export const VerificationDetail = ({ id, onBack }: VerificationDetailProps) => {
 
   const getStatusColor = (status: VerificationStatus) => {
     switch (status) {
+      case VerificationStatus.VERIFIED:
       case VerificationStatus.COMPLETED:
         return "bg-emerald-50 text-emerald-700";
       case VerificationStatus.REVIEWING:
@@ -73,6 +75,7 @@ export const VerificationDetail = ({ id, onBack }: VerificationDetailProps) => {
 
   const getStatusIcon = (status: VerificationStatus) => {
     switch (status) {
+      case VerificationStatus.VERIFIED:
       case VerificationStatus.COMPLETED:
         return <CheckCircle size={16} />;
       case VerificationStatus.PENDING:
@@ -110,66 +113,6 @@ export const VerificationDetail = ({ id, onBack }: VerificationDetailProps) => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Main Content */}
         <div className="lg:col-span-2 space-y-6">
-          {/* Proof Details */}
-          <Card className="bg-white rounded-xl border border-gray-200 p-6">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-medium text-gray-900">
-                Proof Details
-              </h3>
-              <Shield className="text-blue-600" size={24} />
-            </div>
-            <div className="space-y-4">
-              {getRequestDetails?.data?.verificationSteps.map((step: any) => (
-                <div key={step.id} className="bg-gray-50 rounded-lg p-4">
-                  <div className="flex items-center justify-between mb-3">
-                    <h4 className="text-sm font-medium text-gray-900">
-                      {
-                        mappingTypeToTitle[
-                          step.stepType as keyof typeof mappingTypeToTitle
-                        ]
-                      }
-                    </h4>
-                  </div>
-                  <div className="space-y-2">
-                    {Object.keys(step.parameters).map((subKey) => (
-                      <div
-                        key={subKey}
-                        className="flex justify-between text-sm"
-                      >
-                        <span className="text-gray-600">
-                          {subKey.charAt(0).toUpperCase() + subKey.slice(1)}:
-                        </span>
-                        <span className="text-gray-900">
-                          {String(step.parameters[subKey])}
-                        </span>
-                      </div>
-                    ))}
-                    <div className="flex justify-between text-sm">
-                      <span className="text-gray-600">Deadline</span>
-                      <span className="text-gray-900">
-                        {formatDate(step.expiresAt)}
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm text-gray-600">Status</span>
-                      <span
-                        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusColor(
-                          step.status
-                        )}`}
-                      >
-                        {getStatusIcon(step.status)}
-                        <span>
-                          {step.status.charAt(0).toUpperCase() +
-                            step.status.slice(1)}
-                        </span>
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </Card>
-          {/* Privacy Settings */}
           {getRequestDetails?.data?.status === VerificationStatus.REJECTED && (
             <Card className="relative overflow-hidden bg-gradient-to-r from-red-50 to-rose-50 rounded-xl shadow-lg border-l-4 border-red-500 p-6 animate-fadeIn">
               <CardHeader className="absolute inset-0 opacity-10">
@@ -217,6 +160,96 @@ export const VerificationDetail = ({ id, onBack }: VerificationDetailProps) => {
               </CardContent>
             </Card>
           )}
+
+          <Card className="bg-white rounded-xl border border-gray-200 p-6">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg font-medium text-gray-900">
+                Proof Details
+              </h3>
+              <Shield className="text-blue-600" size={24} />
+            </div>
+            <div className="space-y-4">
+              {getRequestDetails?.data?.status ===
+                VerificationStatus.COMPLETED &&
+                getRequestDetails?.data?.proofs && (
+                  <div className="bg-white rounded-xl border border-gray-200 p-6">
+                    <div className="flex items-center justify-between mb-4">
+                      <h3 className="text-lg font-medium text-gray-900">
+                        Income Verification Details
+                      </h3>
+                      <Shield className="text-blue-600" size={24} />
+                    </div>
+                    <IncomeDetails
+                      transactions={
+                        getRequestDetails?.data?.proofs.publicData || []
+                      }
+                    />
+                  </div>
+                )}
+              {getRequestDetails?.data?.verificationSteps.map((step: any) => (
+                <div key={step.id} className="bg-gray-50 rounded-lg p-4">
+                  <div className="flex items-center justify-between mb-3">
+                    <h4 className="text-sm font-medium text-gray-900">
+                      {
+                        mappingTypeToTitle[
+                          step.stepType as keyof typeof mappingTypeToTitle
+                        ]
+                      }
+                    </h4>
+                  </div>
+                  <div className="space-y-2">
+                    {Object.keys(step.parameters).map((subKey) => (
+                      <div
+                        key={subKey}
+                        className="flex justify-between text-sm"
+                      >
+                        <span className="text-gray-600">
+                          {subKey.charAt(0).toUpperCase() + subKey.slice(1)}:
+                        </span>
+                        <span className="text-gray-900">
+                          {String(step.parameters[subKey])}
+                        </span>
+                      </div>
+                    ))}
+                    <div className="flex justify-between text-sm">
+                      <span className="text-gray-600">Deadline</span>
+                      <span className="text-gray-900">
+                        {formatDate(step.expiresAt)}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-gray-600">Status</span>
+                      <span
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusColor(
+                          step.status
+                        )}`}
+                      >
+                        {getStatusIcon(step.status)}
+                        <span>
+                          {step.status.charAt(0).toUpperCase() +
+                            step.status.slice(1)}
+                        </span>
+                      </span>
+                    </div>
+                    {step.status === VerificationStatus.VERIFIED &&
+                      step?.proofData?.publicData && (
+                        <div className="rounded-xl">
+                          <div className="flex items-center justify-between mb-4">
+                            <h3 className="text-md font-medium text-gray-900">
+                              Income Verification Details
+                            </h3>
+                            <Shield className="text-blue-600" size={20} />
+                          </div>
+                          <IncomeDetails
+                            transactions={step.proofData?.publicData || []}
+                          />
+                        </div>
+                      )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </Card>
 
           <Card className="bg-white rounded-xl border border-gray-200 p-6">
             <h3 className="text-lg font-medium text-gray-900 mb-4">

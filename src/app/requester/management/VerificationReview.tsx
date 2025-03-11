@@ -17,7 +17,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
-import { VerificationStatus } from "@/lib/utils";
+import { VerificationStatus, VerificationStepType } from "@/lib/utils";
 import useApi from "@/hooks/useApi";
 import {
   Dialog,
@@ -27,11 +27,16 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { MonthlyIncomeVerification } from "../components/MonthlyIncomeVerification";
 interface VerificationReviewProps {
   request: any;
+  isLoading: boolean;
 }
 
-export const VerificationReview = ({ request }: VerificationReviewProps) => {
+export const VerificationReview = ({
+  request,
+  isLoading,
+}: VerificationReviewProps) => {
   const [rejectReason, setRejectReason] = useState("");
   const [showRejectModal, setShowRejectModal] = useState(false);
 
@@ -81,21 +86,20 @@ export const VerificationReview = ({ request }: VerificationReviewProps) => {
         </CardContent>
       </Card>
 
-      {/* Review Notes */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-lg font-medium text-gray-900">
-            Review Notes
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <Textarea
-            placeholder="Add your review notes..."
-            rows={4}
-            className="w-full resize-none"
-          />
-        </CardContent>
-      </Card>
+      <MonthlyIncomeVerification
+        transactions={
+          request?.verificationSteps.find(
+            (step: any) => step.stepType === VerificationStepType.BANK_INCOME
+          )?.proofData?.publicData
+        }
+        minimumAmount={
+          Number(
+            request?.verificationSteps.find(
+              (step: any) => step.stepType === VerificationStepType.BANK_INCOME
+            )?.parameters?.minAmount
+          ) ?? 0
+        }
+      />
 
       {/* Actions */}
       <div className="flex items-center justify-end space-x-3">

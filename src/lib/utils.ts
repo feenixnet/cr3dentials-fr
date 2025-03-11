@@ -111,6 +111,14 @@ export enum VerificationStatus {
   PROCESSING = "PROCESSING",
 }
 
+export enum VerificationStepType {
+  BANK_ACCOUNT_OWNERSHIP = "BANK_ACCOUNT_OWNERSHIP",
+  BANK_INCOME = "BANK_INCOME",
+  CREDIT_REPORT = "CREDIT_REPORT",
+  IDENTITY = "IDENTITY",
+  EMPLOYMENT = "EMPLOYMENT",
+}
+
 export const mappingTypeToTitle = {
   BANK_ACCOUNT_OWNERSHIP: "Bank Account Ownership",
   BANK_INCOME: "Bank Income",

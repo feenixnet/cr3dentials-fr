@@ -65,12 +65,6 @@ const VerificationProcess = () => {
     setCurrentStep((prev) => Math.max(prev - 1, 0));
   };
 
-  useEffect(() => {
-    getRequestDetails?.refetch();
-  }, []);
-
-  useEffect(() => {}, [getRequestDetails?.data]);
-
   const renderStep = useCallback(() => {
     switch (currentStep) {
       case 0:
