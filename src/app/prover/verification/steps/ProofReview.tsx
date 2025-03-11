@@ -1,7 +1,7 @@
 "use client";
 
 import React, { Suspense, useState } from "react";
-import { Shield, Lock, Eye, EyeOff, CheckCircle } from "lucide-react";
+import { Shield, Lock, Eye, EyeOff, CheckCircle, Loader2 } from "lucide-react";
 import {
   Card,
   CardContent,
@@ -23,9 +23,15 @@ interface ProofReviewProps {
   steps: any[];
   session: any;
   onGoBack: () => void;
+  isLoading: boolean;
 }
 
-export const ProofReview = ({ steps, session, onGoBack }: ProofReviewProps) => {
+export const ProofReview = ({
+  steps,
+  session,
+  onGoBack,
+  isLoading,
+}: ProofReviewProps) => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const id = searchParams.get("sessionId");
@@ -79,7 +85,14 @@ export const ProofReview = ({ steps, session, onGoBack }: ProofReviewProps) => {
       return proofDetails;
     }
   };
-
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center h-full">
+        <Loader2 className="animate-spin" />
+        <span className="text-sm text-gray-600">Verifying your data...</span>
+      </div>
+    );
+  }
   return (
     <div className="space-y-6">
       {/* Income Verification Proof */}

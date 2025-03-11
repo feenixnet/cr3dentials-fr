@@ -8,6 +8,7 @@ import {
   ArrowRight,
   Shield,
   Loader,
+  Loader2,
 } from "lucide-react";
 import { mappingTypeToTitle, VerificationStatus } from "@/lib/utils";
 import useApi from "@/hooks/useApi";
@@ -20,12 +21,14 @@ interface ReclaimVerificationProps {
   stepId: string;
   proofType: string;
   onComplete: (proofs: any) => void;
+  isLoading: boolean;
 }
 
 export const ReclaimVerification = ({
   stepId,
   proofType,
   onComplete,
+  isLoading,
 }: ReclaimVerificationProps) => {
   const [proofDetails, setProofDetails] = useState<any>(null);
   const searchParams = useSearchParams();
@@ -102,7 +105,14 @@ export const ReclaimVerification = ({
     );
   }
 
-  console.log(proofDetails);
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center h-full">
+        <Loader2 className="animate-spin" />
+        <span className="text-sm text-gray-600">Verifying your data...</span>
+      </div>
+    );
+  }
   return (
     <div className="bg-white">
       <div className="flex justify-between items-start mb-6">

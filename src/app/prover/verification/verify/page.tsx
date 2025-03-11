@@ -52,7 +52,7 @@ const VerificationProcess = () => {
   }, [getRequestDetails?.data]);
 
   useEffect(() => {
-    if (stepId) {
+    if (stepId && steps.length > 2) {
       setCurrentStep(steps.findIndex((step) => step.id === stepId));
     }
   }, [stepId, steps]);
@@ -66,6 +66,9 @@ const VerificationProcess = () => {
   };
 
   const renderStep = useCallback(() => {
+    if (steps.length <= 2) {
+      return <div>Fetching steps...</div>;
+    }
     switch (currentStep) {
       case 0:
         return (

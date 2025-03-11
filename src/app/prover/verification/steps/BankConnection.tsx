@@ -14,8 +14,13 @@ import { Button } from "@/components/ui/button";
 interface BankConnectionProps {
   session: any;
   onUpdate: (connection: any) => void;
+  isLoading: boolean;
 }
-export const BankConnection = ({ session, onUpdate }: BankConnectionProps) => {
+export const BankConnection = ({
+  session,
+  onUpdate,
+  isLoading,
+}: BankConnectionProps) => {
   const [selectedBank, setSelectedBank] = useState<string>("");
   const [showHelp, setShowHelp] = useState(false);
   const updateBankConnection = useApi({
@@ -85,25 +90,33 @@ export const BankConnection = ({ session, onUpdate }: BankConnectionProps) => {
         </div>
       )}
       <div className="grid grid-cols-2 gap-4">
-        {banks.map((bank) => (
-          <div
-            key={bank.id}
-            onClick={() => handleBankSelect(bank.id)}
-            className={`flex items-center p-4 border-2 rounded-lg transition-colors ${
-              selectedBank === bank.id
-                ? "border-blue-600 bg-blue-50"
-                : "border-gray-200 hover:border-gray-300"
-            }`}
-          >
-            <span className="text-2xl mr-3">{bank.icon}</span>
-            <span className="text-sm font-medium text-gray-900">
-              {bank.name}
-            </span>
-            {session?.metadata?.bank && session?.metadata?.bank === bank.id && (
-              <CheckCircle size={16} className="ml-auto text-emerald-600" />
-            )}
+        {isLoading ? (
+          <div className="flex items-center justify-center h-full">
+            <Loader2 className="animate-spin" />
+            <span className="text-sm text-gray-600">Connecting to bank...</span>
           </div>
-        ))}
+        ) : (
+          banks.map((bank) => (
+            <div
+              key={bank.id}
+              onClick={() => handleBankSelect(bank.id)}
+              className={`flex items-center p-4 border-2 rounded-lg transition-colors ${
+                selectedBank === bank.id
+                  ? "border-blue-600 bg-blue-50"
+                  : "border-gray-200 hover:border-gray-300"
+              }`}
+            >
+              <span className="text-2xl mr-3">{bank.icon}</span>
+              <span className="text-sm font-medium text-gray-900">
+                {bank.name}
+              </span>
+              {session?.metadata?.bank &&
+                session?.metadata?.bank === bank.id && (
+                  <CheckCircle size={16} className="ml-auto text-emerald-600" />
+                )}
+            </div>
+          ))
+        )}
       </div>
       {selectedBank && !session?.metadata?.bank && (
         <div className="bg-gray-50 rounded-lg p-4 space-y-4">
