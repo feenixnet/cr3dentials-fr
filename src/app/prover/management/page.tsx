@@ -1,6 +1,7 @@
 "use client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { TableSkeleton } from "@/components/ui/loading";
 import useApi from "@/hooks/useApi";
 import {
   formatDate,
@@ -8,7 +9,7 @@ import {
   VerificationStatus,
 } from "@/lib/utils";
 import { getStatusDetails } from "@/utils/status-utils";
-import { ArrowRight, Calendar, Filter, Loader2, Search } from "lucide-react";
+import { ArrowRight, Calendar, Filter, Search } from "lucide-react";
 import { useEffect, useState } from "react";
 import { VerificationDetail } from "./VerificationDetail";
 
@@ -91,9 +92,7 @@ export const VerificationList = () => {
       {/* Verifications List */}
       <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
         {getRequests?.isFetching ? (
-          <div className="flex items-center justify-center h-full">
-            <Loader2 className="animate-spin" />
-          </div>
+          <TableSkeleton />
         ) : (
           <div className="divide-y divide-gray-200">
             {(

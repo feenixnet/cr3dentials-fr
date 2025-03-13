@@ -2,6 +2,7 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { DetailSkeleton } from "@/components/ui/loading";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import useApi from "@/hooks/useApi";
 import {
@@ -61,17 +62,25 @@ export const RequestDetails = React.memo(
               <TabsTrigger value="review">Review & Verify</TabsTrigger>
             </TabsList>
             <TabsContent value="details" className="mt-0 space-y-6">
-              <RequestInformation
-                request={getRequestDetails?.data}
-                isLoading={getRequestDetails?.isPending ?? false}
-              />
+              {getRequestDetails?.isPending ? (
+                <DetailSkeleton />
+              ) : (
+                <RequestInformation
+                  request={getRequestDetails?.data}
+                  isLoading={getRequestDetails?.isPending ?? false}
+                />
+              )}
             </TabsContent>
 
             <TabsContent value="review" className="mt-0">
-              <VerificationReview
-                request={getRequestDetails?.data}
-                isLoading={getRequestDetails?.isPending ?? false}
-              />
+              {getRequestDetails?.isPending ? (
+                <DetailSkeleton />
+              ) : (
+                <VerificationReview
+                  request={getRequestDetails?.data}
+                  isLoading={getRequestDetails?.isPending ?? false}
+                />
+              )}
             </TabsContent>
           </Tabs>
         </div>

@@ -1,21 +1,21 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { FullPageLoading } from "@/components/ui/loading";
+import { usePoll } from "@/hooks/use-poll";
+import useApi from "@/hooks/useApi";
+import { mappingTypeToTitle, VerificationStatus } from "@/lib/utils";
+import { Proof } from "@reclaimprotocol/js-sdk";
 import {
-  ExternalLink,
-  CheckCircle,
   AlertCircle,
   ArrowRight,
-  Shield,
+  CheckCircle,
+  ExternalLink,
   Loader,
-  Loader2,
+  Shield,
 } from "lucide-react";
-import { mappingTypeToTitle, VerificationStatus } from "@/lib/utils";
-import useApi from "@/hooks/useApi";
-import { usePoll } from "@/hooks/use-poll";
-import { Button } from "@/components/ui/button";
-import { Proof } from "@reclaimprotocol/js-sdk";
 import { useSearchParams } from "next/navigation";
+import React, { useEffect, useState } from "react";
 import { IncomeDetails } from "../../components/IncomeDetail";
 interface ReclaimVerificationProps {
   stepId: string;
@@ -25,7 +25,7 @@ interface ReclaimVerificationProps {
 }
 
 export const ReclaimVerification = React.memo(
-  ({ stepId, proofType, onComplete, isLoading }: ReclaimVerificationProps) => {
+  ({ stepId, proofType, onComplete }: ReclaimVerificationProps) => {
     const [proofDetails, setProofDetails] = useState<any>(null);
     const searchParams = useSearchParams();
     const stepIdFromParams = searchParams.get("stepId") || stepId;
@@ -103,13 +103,8 @@ export const ReclaimVerification = React.memo(
       );
     }
 
-    if (isLoading) {
-      return (
-        <div className="flex items-center justify-center h-full">
-          <Loader2 className="animate-spin" />
-          <span className="text-sm text-gray-600">Verifying your data...</span>
-        </div>
-      );
+    if (getStepDetails?.isPending) {
+      return <FullPageLoading />;
     }
     return (
       <div className="bg-white">

@@ -1,23 +1,22 @@
 "use client";
 
-import React, { Suspense, useState } from "react";
-import { Shield, Lock, Eye, EyeOff, CheckCircle, Loader2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Switch } from "@/components/ui/switch";
-import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
+import { Shield } from "lucide-react";
+import React from "react";
 
+import { FullPageLoading } from "@/components/ui/loading";
+import useApi from "@/hooks/useApi";
 import { mappingTypeToTitle, VerificationStatus } from "@/lib/utils";
 import { Proof } from "@reclaimprotocol/js-sdk";
-import useApi from "@/hooks/useApi";
-import { useSearchParams, useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 
 interface ProofReviewProps {
   steps: any[];
@@ -82,12 +81,7 @@ export const ProofReview = React.memo(
       }
     };
     if (isLoading) {
-      return (
-        <div className="flex items-center justify-center h-full">
-          <Loader2 className="animate-spin" />
-          <span className="text-sm text-gray-600">Verifying your data...</span>
-        </div>
-      );
+      return <FullPageLoading />;
     }
     return (
       <div className="space-y-6">

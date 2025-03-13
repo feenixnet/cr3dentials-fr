@@ -1,20 +1,20 @@
-import React, { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { FullPageLoading } from "@/components/ui/loading";
+import useApi from "@/hooks/useApi";
 import {
+  ArrowRight,
   Building2,
-  Lock,
   CheckCircle,
-  AlertCircle,
   ExternalLink,
   HelpCircle,
   Loader2,
-  ArrowRight,
+  Lock,
 } from "lucide-react";
-import useApi from "@/hooks/useApi";
-import { Button } from "@/components/ui/button";
+import { useEffect, useState } from "react";
 interface BankConnectionProps {
   session: any;
   onUpdate: (connection: any) => void;
-  isLoading: boolean;
+  isLoading?: boolean;
 }
 export const BankConnection = ({
   session,
@@ -91,10 +91,7 @@ export const BankConnection = ({
       )}
       <div className="grid grid-cols-2 gap-4">
         {isLoading ? (
-          <div className="flex items-center justify-center h-full">
-            <Loader2 className="animate-spin" />
-            <span className="text-sm text-gray-600">Connecting to bank...</span>
-          </div>
+          <FullPageLoading />
         ) : (
           banks.map((bank) => (
             <div

@@ -1,9 +1,9 @@
 import { Button } from "@/components/ui/button";
+import { TableRowSkeleton } from "@/components/ui/loading";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import useApi from "@/hooks/useApi";
 import { formatDate, formatWalletAddress } from "@/lib/utils";
 import { StatusBadge } from "@/utils/status-utils";
-import { Loader2 } from "lucide-react";
 import React, { useEffect } from "react";
 
 interface RequestListProps {
@@ -27,9 +27,7 @@ export const RequestList = React.memo(
       <ScrollArea className="h-full">
         <div className="divide-y divide-gray-200">
           {getRequests?.isFetching ? (
-            <div className="flex items-center justify-center h-full">
-              <Loader2 className="animate-spin" />
-            </div>
+            <TableRowSkeleton />
           ) : (
             getRequests?.data?.proverSessions?.map((request: any) => {
               return (

@@ -1,26 +1,20 @@
 "use client";
-import React, { useEffect } from "react";
-import {
-  Plus,
-  ArrowRight,
-  Clock,
-  CheckCircle,
-  AlertCircle,
-} from "lucide-react";
-import { StatsCard } from "./StatsCard";
-import { ActiveRequestCard } from "./ActiveRequestCard";
 import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
+  CardDescription,
   CardHeader,
   CardTitle,
-  CardDescription,
 } from "@/components/ui/card";
+import { CardListSkeleton } from "@/components/ui/loading";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { useRouter } from "next/navigation";
 import useApi from "@/hooks/useApi";
 import { calculateTimeLeft, VerificationStatus } from "@/lib/utils";
+import { ArrowRight, Plus } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+import { ActiveRequestCard } from "./ActiveRequestCard";
 
 export const RequesterView = () => {
   const router = useRouter();
@@ -52,30 +46,6 @@ export const RequesterView = () => {
         </Button>
       </div>
 
-      {/* <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-        <StatsCard
-          title="Active Requests"
-          value="12"
-          change="+2"
-          trend="up"
-          icon={<Clock className="text-blue-600" size={24} />}
-        />
-        <StatsCard
-          title="Completed"
-          value="45"
-          change="+5"
-          trend="up"
-          icon={<CheckCircle className="text-emerald-600" size={24} />}
-        />
-        <StatsCard
-          title="Pending Review"
-          value="3"
-          change="-1"
-          trend="down"
-          icon={<AlertCircle className="text-amber-600" size={24} />}
-        />
-      </div> */}
-
       <Card className="mb-6">
         <CardHeader className="pb-3">
           <div className="flex justify-between items-center">
@@ -104,64 +74,82 @@ export const RequesterView = () => {
             </TabsList>
 
             <TabsContent value="all">
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {getRequests?.data?.proverSessions?.map((request: any) => (
-                  <ActiveRequestCard
-                    key={request.id}
-                    title={request.title}
-                    description={request.description}
-                    progress={request.progress}
-                    timeLeft={calculateTimeLeft(request.expiresAt)}
-                    status={request.status}
-                    token={request.verificationLink?.token}
-                    sessionId={request.id}
-                  />
-                ))}
-              </div>
+              {getRequests?.isPending ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  <CardListSkeleton />
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {getRequests?.data?.proverSessions?.map((request: any) => (
+                    <ActiveRequestCard
+                      key={request.id}
+                      title={request.title}
+                      description={request.description}
+                      progress={request.progress}
+                      timeLeft={calculateTimeLeft(request.expiresAt)}
+                      status={request.status}
+                      token={request.verificationLink?.token}
+                      sessionId={request.id}
+                    />
+                  ))}
+                </div>
+              )}
             </TabsContent>
 
             <TabsContent value="in_progress">
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {getRequests?.data?.proverSessions
-                  ?.filter(
-                    (request: any) =>
-                      request.status === VerificationStatus.PROCESSING
-                  )
-                  .map((request: any) => (
-                    <ActiveRequestCard
-                      key={request.id}
-                      title={request.title}
-                      description={request.description}
-                      progress={request.progress}
-                      timeLeft={request.timeLeft}
-                      status={request.status}
-                      token={request.verificationLink?.token}
-                      sessionId={request.id}
-                    />
-                  ))}
-              </div>
+              {getRequests?.isPending ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  <CardListSkeleton />
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {getRequests?.data?.proverSessions
+                    ?.filter(
+                      (request: any) =>
+                        request.status === VerificationStatus.PROCESSING
+                    )
+                    .map((request: any) => (
+                      <ActiveRequestCard
+                        key={request.id}
+                        title={request.title}
+                        description={request.description}
+                        progress={request.progress}
+                        timeLeft={request.timeLeft}
+                        status={request.status}
+                        token={request.verificationLink?.token}
+                        sessionId={request.id}
+                      />
+                    ))}
+                </div>
+              )}
             </TabsContent>
 
             <TabsContent value="review">
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {getRequests?.data?.proverSessions
-                  ?.filter(
-                    (request: any) =>
-                      request.status === VerificationStatus.REVIEWING
-                  )
-                  .map((request: any) => (
-                    <ActiveRequestCard
-                      key={request.id}
-                      title={request.title}
-                      description={request.description}
-                      progress={request.progress}
-                      timeLeft={request.timeLeft}
-                      status={request.status}
-                      token={request.verificationLink?.token}
-                      sessionId={request.id}
-                    />
-                  ))}
-              </div>
+              {getRequests?.isPending ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  <CardListSkeleton />
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {getRequests?.data?.proverSessions
+                    ?.filter(
+                      (request: any) =>
+                        request.status === VerificationStatus.REVIEWING
+                    )
+                    .map((request: any) => (
+                      <ActiveRequestCard
+                        key={request.id}
+                        title={request.title}
+                        description={request.description}
+                        progress={request.progress}
+                        timeLeft={request.timeLeft}
+                        status={request.status}
+                        token={request.verificationLink?.token}
+                        sessionId={request.id}
+                      />
+                    ))}
+                </div>
+              )}
             </TabsContent>
           </Tabs>
         </CardContent>

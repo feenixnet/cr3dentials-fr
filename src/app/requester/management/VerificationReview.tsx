@@ -1,24 +1,5 @@
-import React, { useState } from "react";
-import {
-  FileText,
-  CheckCircle,
-  XCircle,
-  AlertCircle,
-  Download,
-  AlertTriangle,
-} from "lucide-react";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardFooter,
-} from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
-import { Badge } from "@/components/ui/badge";
-import { VerificationStatus, VerificationStepType } from "@/lib/utils";
-import useApi from "@/hooks/useApi";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Dialog,
   DialogContent,
@@ -27,8 +8,14 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { MonthlyIncomeVerification } from "../components/MonthlyIncomeVerification";
+import { DetailSkeleton } from "@/components/ui/loading";
+import { Textarea } from "@/components/ui/textarea";
+import useApi from "@/hooks/useApi";
+import { VerificationStatus, VerificationStepType } from "@/lib/utils";
 import { StatusBadge } from "@/utils/status-utils";
+import { AlertTriangle } from "lucide-react";
+import React, { useState } from "react";
+import { MonthlyIncomeVerification } from "../components/MonthlyIncomeVerification";
 interface VerificationReviewProps {
   request: any;
   isLoading: boolean;
@@ -64,6 +51,10 @@ export const VerificationReview = React.memo(
         rejectReason,
       });
     };
+
+    if (isLoading) {
+      return <DetailSkeleton />;
+    }
 
     return (
       <div className="space-y-6">
