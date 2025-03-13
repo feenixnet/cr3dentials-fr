@@ -1,7 +1,8 @@
 "use client";
 
-import React, { Suspense } from "react";
+import { DetailSkeleton } from "@/components/ui/loading";
 import { useRouter, useSearchParams } from "next/navigation";
+import React, { Suspense } from "react";
 const VerificationDetail = React.lazy(
   () => import("../management/VerificationDetail")
 );
@@ -22,7 +23,7 @@ const RequestDetail = () => {
 
 export const RequestDetailPage = () => {
   return (
-    <Suspense fallback={<div>Loading...</div>}>
+    <Suspense fallback={<DetailSkeleton />}>
       <RequestDetail />
     </Suspense>
   );
