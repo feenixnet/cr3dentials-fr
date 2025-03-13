@@ -1,6 +1,5 @@
 "use client";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { DetailSkeleton } from "@/components/ui/loading";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -11,7 +10,6 @@ import {
   VerificationStatus,
 } from "@/lib/utils";
 import { getStatusDetails } from "@/utils/status-utils";
-import { Archive, Calendar, Download, Share2 } from "lucide-react";
 import React, { useEffect } from "react";
 import { VerificationReview } from "./VerificationReview";
 
@@ -104,7 +102,7 @@ const RequestInformation = ({
     </CardHeader>
     <CardContent>
       {isLoading ? (
-        <div>Loading...</div>
+        <DetailSkeleton />
       ) : (
         <div className="grid grid-cols-2 gap-4">
           <InfoItem
@@ -142,39 +140,6 @@ const InfoItem = React.memo(
       <p className="text-sm font-medium text-gray-900">{value}</p>
     </div>
   )
-);
-
-const RequestActions = () => (
-  <Card>
-    <CardHeader>
-      <CardTitle className="text-lg font-medium text-gray-900">
-        Actions
-      </CardTitle>
-    </CardHeader>
-    <CardContent>
-      <div className="grid grid-cols-2 gap-3">
-        <ActionButton icon={<Calendar size={16} />} label="Extend Deadline" />
-        <ActionButton icon={<Download size={16} />} label="Export Details" />
-        <ActionButton icon={<Share2 size={16} />} label="Share Request" />
-        <ActionButton icon={<Archive size={16} />} label="Archive Request" />
-      </div>
-    </CardContent>
-  </Card>
-);
-
-const ActionButton = ({
-  icon,
-  label,
-}: {
-  icon: React.ReactNode;
-  label: string;
-}) => (
-  <Button variant="outline" className="flex items-center justify-center">
-    {React.cloneElement(icon as React.ReactElement, {
-      className: "mr-2",
-    })}
-    {label}
-  </Button>
 );
 
 export default RequestDetails;

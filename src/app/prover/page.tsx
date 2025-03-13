@@ -1,12 +1,12 @@
 "use client";
-import React, { useEffect } from "react";
-import { Clock, Shield, AlertCircle, ArrowRight } from "lucide-react";
-import { PendingRequestCard } from "./PendingRequestCard";
-import { StatsOverview } from "./StatsOverview";
-import useApi from "@/hooks/useApi";
-import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
+import { CardListSkeleton } from "@/components/ui/loading";
+import useApi from "@/hooks/useApi";
 import { formatDate, formatWalletAddress } from "@/lib/utils";
+import { ArrowRight, Shield } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+import { PendingRequestCard } from "./PendingRequestCard";
 export const ProverDashboard = () => {
   const router = useRouter();
   const getRequests = useApi({
@@ -41,20 +41,24 @@ export const ProverDashboard = () => {
           </Button>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {getRequests?.data?.verifierSessions?.map((request: any) => (
-            <PendingRequestCard
-              key={request.id}
-              type={request.title}
-              id={request.id}
-              requester={
-                request.requester.email ||
-                formatWalletAddress(request.requester.walletAddress)
-              }
-              requestStatus={request.status}
-              deadline={formatDate(request.expiresAt)}
-              steps={request.verificationSteps}
-            />
-          ))}
+          {getRequests?.isFetching ? (
+            <CardListSkeleton />
+          ) : (
+            getRequests?.data?.verifierSessions?.map((request: any) => (
+              <PendingRequestCard
+                key={request.id}
+                type={request.title}
+                id={request.id}
+                requester={
+                  request.requester.email ||
+                  formatWalletAddress(request.requester.walletAddress)
+                }
+                requestStatus={request.status}
+                deadline={formatDate(request.expiresAt)}
+                steps={request.verificationSteps}
+              />
+            ))
+          )}
         </div>
       </div>
       {/* Privacy Notice */}

@@ -1,6 +1,7 @@
 "use client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { DetailSkeleton } from "@/components/ui/loading";
 import useApi from "@/hooks/useApi";
 import {
   formatDate,
@@ -40,6 +41,10 @@ export const VerificationDetail = React.memo(
     const { icon, color, label } = getStatusDetails(
       getRequestDetails?.data?.status as VerificationStatus
     );
+
+    if (getRequestDetails?.isFetching) {
+      return <DetailSkeleton />;
+    }
 
     return (
       <div className="p-6 bg-gray-50 min-h-full">
