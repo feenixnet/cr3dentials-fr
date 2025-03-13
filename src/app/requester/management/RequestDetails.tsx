@@ -1,33 +1,18 @@
 "use client";
-import React, { useEffect, useState } from "react";
-import {
-  Clock,
-  CheckCircle,
-  AlertTriangle,
-  MessageCircle,
-  Calendar,
-  Download,
-  Share2,
-  Archive,
-  XCircle,
-  AlertCircle,
-  CheckCircle2,
-  SearchIcon,
-} from "lucide-react";
-import { CommunicationThread } from "./CommunicationThread";
-import { VerificationReview } from "./VerificationReview";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import useApi from "@/hooks/useApi";
 import {
   formatDate,
   formatWalletAddress,
   VerificationStatus,
-  VerificationStepType,
 } from "@/lib/utils";
-import { MonthlyIncomeVerification } from "../components/MonthlyIncomeVerification";
+import { getStatusDetails } from "@/utils/status-utils";
+import { Archive, Calendar, Download, Share2 } from "lucide-react";
+import React, { useEffect } from "react";
+import { VerificationReview } from "./VerificationReview";
 
 interface RequestDetailsProps {
   requestId: string;
@@ -46,53 +31,9 @@ export const RequestDetails = React.memo(
       getRequestDetails?.refetch();
     }, []);
 
-    const getIcon = (status: VerificationStatus) => {
-      switch (status) {
-        case VerificationStatus.COMPLETED:
-          return <CheckCircle size={24} className="text-emerald-500" />;
-        case VerificationStatus.PENDING:
-          return <Clock size={24} className="text-amber-500" />;
-        case VerificationStatus.FAILED:
-          return <AlertCircle size={24} className="text-red-500" />;
-        case VerificationStatus.REVIEWING:
-          return <SearchIcon size={24} className="text-blue-500" />;
-        default:
-          return null;
-      }
-    };
-
-    const getStatusColor = (status: VerificationStatus) => {
-      switch (status) {
-        case VerificationStatus.VERIFIED:
-        case VerificationStatus.COMPLETED:
-          return "bg-emerald-50 text-emerald-700";
-        case VerificationStatus.REVIEWING:
-          return "bg-blue-50 text-blue-700";
-        case VerificationStatus.PENDING:
-          return "bg-amber-50 text-amber-700";
-        case VerificationStatus.REJECTED:
-        case VerificationStatus.FAILED:
-          return "bg-red-50 text-red-700";
-        default:
-          return "bg-gray-50 text-gray-700";
-      }
-    };
-
-    const getStatusIcon = (status: VerificationStatus) => {
-      switch (status) {
-        case VerificationStatus.VERIFIED:
-        case VerificationStatus.COMPLETED:
-          return <CheckCircle size={16} />;
-        case VerificationStatus.PENDING:
-          return <Clock size={16} />;
-        case VerificationStatus.REJECTED:
-          return <XCircle size={16} />;
-        case VerificationStatus.REVIEWING:
-          return <SearchIcon size={16} className="text-blue-500" />;
-        default:
-          return <AlertCircle size={16} />;
-      }
-    };
+    const { icon, color, label } = getStatusDetails(
+      getRequestDetails?.data?.status as VerificationStatus
+    );
 
     return (
       <div className="h-full flex flex-col">
@@ -105,12 +46,10 @@ export const RequestDetails = React.memo(
                 </h2>
                 <Badge
                   variant="warning"
-                  className={`flex items-center ${getStatusColor(
-                    getRequestDetails?.data?.status
-                  )}`}
+                  className={`flex items-center ${color}`}
                 >
-                  {getStatusIcon(getRequestDetails?.data?.status)}
-                  {getRequestDetails?.data?.status}
+                  {icon}
+                  {label}
                 </Badge>
               </div>
               <p className="text-sm text-gray-500">Request ID: {requestId}</p>

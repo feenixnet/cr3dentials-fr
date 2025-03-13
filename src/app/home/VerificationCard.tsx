@@ -1,19 +1,10 @@
-import React from "react";
-import { CheckCircle, Clock, AlertCircle } from "lucide-react";
-
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-} from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-
-type Status = "pending" | "verified" | "failed";
+import { Card, CardFooter, CardHeader } from "@/components/ui/card";
+import { VerificationStatus } from "@/lib/utils";
+import { getStatusDetails, StatusBadge } from "@/utils/status-utils";
 
 interface VerificationCardProps {
   type: string;
-  status: Status;
+  status: VerificationStatus;
   date: string;
   user: string;
 }
@@ -24,31 +15,7 @@ export const VerificationCard = ({
   date,
   user,
 }: VerificationCardProps) => {
-  const getStatusIcon = (status: Status) => {
-    switch (status) {
-      case "verified":
-        return <CheckCircle className="text-emerald-600" size={20} />;
-      case "pending":
-        return <Clock className="text-amber-600" size={20} />;
-      case "failed":
-        return <AlertCircle className="text-red-600" size={20} />;
-      default:
-        return null;
-    }
-  };
-
-  const getStatusBadgeVariant = (status: Status) => {
-    switch (status) {
-      case "verified":
-        return "success";
-      case "pending":
-        return "warning";
-      case "failed":
-        return "destructive";
-      default:
-        return "default";
-    }
-  };
+  const { icon } = getStatusDetails(status, { iconSize: 20 });
 
   return (
     <Card>
@@ -57,13 +24,11 @@ export const VerificationCard = ({
           <h3 className="text-lg font-medium text-gray-900">{type}</h3>
           <p className="text-sm text-gray-500">{user}</p>
         </div>
-        {getStatusIcon(status)}
+        {icon}
       </CardHeader>
       <CardFooter className="pt-4 flex items-center justify-between">
         <span className="text-sm text-gray-500">{date}</span>
-        <Badge variant={getStatusBadgeVariant(status)}>
-          {status.charAt(0).toUpperCase() + status.slice(1)}
-        </Badge>
+        <StatusBadge status={status} showLabel={false} />
       </CardFooter>
     </Card>
   );

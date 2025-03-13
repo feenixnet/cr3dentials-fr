@@ -1,18 +1,4 @@
 "use client";
-import React, { useEffect } from "react";
-import {
-  ArrowLeft,
-  Clock,
-  Shield,
-  CheckCircle,
-  AlertCircle,
-  Download,
-  Share2,
-  ArrowRight,
-  FilterIcon,
-  SearchIcon,
-  XCircle,
-} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import useApi from "@/hooks/useApi";
@@ -22,7 +8,16 @@ import {
   mappingTypeToTitle,
   VerificationStatus,
 } from "@/lib/utils";
+import { getStatusDetails } from "@/utils/status-utils";
+import {
+  AlertCircle,
+  ArrowLeft,
+  ArrowRight,
+  Shield,
+  XCircle,
+} from "lucide-react";
 import { useRouter } from "next/navigation";
+import React, { useEffect } from "react";
 import { IncomeDetails } from "../components/IncomeDetail";
 interface VerificationDetailProps {
   id: string;
@@ -42,51 +37,9 @@ export const VerificationDetail = React.memo(
       getRequestDetails?.refetch();
     }, []);
 
-    const getIcon = (status: VerificationStatus) => {
-      switch (status) {
-        case VerificationStatus.COMPLETED:
-          return <CheckCircle size={24} className="text-emerald-500" />;
-        case VerificationStatus.PENDING:
-          return <Clock size={24} className="text-amber-500" />;
-        case VerificationStatus.FAILED:
-          return <AlertCircle size={24} className="text-red-500" />;
-        case VerificationStatus.REVIEWING:
-          return <SearchIcon size={24} className="text-blue-500" />;
-        default:
-          return null;
-      }
-    };
-
-    const getStatusColor = (status: VerificationStatus) => {
-      switch (status) {
-        case VerificationStatus.VERIFIED:
-        case VerificationStatus.COMPLETED:
-          return "bg-emerald-50 text-emerald-700";
-        case VerificationStatus.REVIEWING:
-          return "bg-blue-50 text-blue-700";
-        case VerificationStatus.PENDING:
-          return "bg-amber-50 text-amber-700";
-        case VerificationStatus.REJECTED:
-        case VerificationStatus.FAILED:
-          return "bg-red-50 text-red-700";
-        default:
-          return "bg-gray-50 text-gray-700";
-      }
-    };
-
-    const getStatusIcon = (status: VerificationStatus) => {
-      switch (status) {
-        case VerificationStatus.VERIFIED:
-        case VerificationStatus.COMPLETED:
-          return <CheckCircle size={16} />;
-        case VerificationStatus.PENDING:
-          return <Clock size={16} />;
-        case VerificationStatus.REJECTED:
-          return <XCircle size={16} />;
-        default:
-          return <AlertCircle size={16} />;
-      }
-    };
+    const { icon, color, label } = getStatusDetails(
+      getRequestDetails?.data?.status as VerificationStatus
+    );
 
     return (
       <div className="p-6 bg-gray-50 min-h-full">
@@ -222,15 +175,10 @@ export const VerificationDetail = React.memo(
                       <div className="flex items-center justify-between">
                         <span className="text-sm text-gray-600">Status</span>
                         <span
-                          className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusColor(
-                            step.status
-                          )}`}
+                          className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium ${color}`}
                         >
-                          {getStatusIcon(step.status)}
-                          <span>
-                            {step.status.charAt(0).toUpperCase() +
-                              step.status.slice(1)}
-                          </span>
+                          {icon}
+                          <span>{label}</span>
                         </span>
                       </div>
                       {step.status === VerificationStatus.VERIFIED &&
@@ -293,14 +241,10 @@ export const VerificationDetail = React.memo(
                 <div className={`flex items-center justify-between `}>
                   <span className="text-sm text-gray-600">Status</span>
                   <span
-                    className={`inline-flex items-center px-2.5 py-0.5 gap-2 rounded-full text-xs font-medium ${getStatusColor(
-                      getRequestDetails?.data?.status as VerificationStatus
-                    )}`}
+                    className={`inline-flex items-center px-2.5 py-0.5 gap-2 rounded-full text-xs font-medium ${color}`}
                   >
-                    {getIcon(
-                      getRequestDetails?.data?.status as VerificationStatus
-                    )}
-                    {getRequestDetails?.data?.status}
+                    {icon}
+                    {label}
                   </span>
                 </div>
               </div>

@@ -1,24 +1,16 @@
 "use client";
-import React, { useEffect, useState } from "react";
-import {
-  Search,
-  Filter,
-  Calendar,
-  CheckCircle,
-  Clock,
-  AlertCircle,
-  ArrowRight,
-  Loader2,
-} from "lucide-react";
-import { VerificationDetail } from "./VerificationDetail";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import useApi from "@/hooks/useApi";
 import {
   formatDate,
   formatWalletAddress,
   VerificationStatus,
 } from "@/lib/utils";
-import { Input } from "@/components/ui/input";
-import useApi from "@/hooks/useApi";
+import { getStatusDetails } from "@/utils/status-utils";
+import { ArrowRight, Calendar, Filter, Loader2, Search } from "lucide-react";
+import { useEffect, useState } from "react";
+import { VerificationDetail } from "./VerificationDetail";
 
 export const VerificationList = () => {
   const [selectedStatus, setSelectedStatus] = useState<string>("all");
@@ -36,30 +28,6 @@ export const VerificationList = () => {
     getRequests?.refetch();
   }, []);
 
-  const getStatusIcon = (status: VerificationStatus) => {
-    switch (status) {
-      case VerificationStatus.COMPLETED:
-        return <CheckCircle size={16} className="text-emerald-500" />;
-      case VerificationStatus.PENDING:
-        return <Clock size={16} className="text-amber-500" />;
-      case VerificationStatus.FAILED:
-        return <AlertCircle size={16} className="text-red-500" />;
-      default:
-        return null;
-    }
-  };
-  const getStatusColor = (status: VerificationStatus) => {
-    switch (status) {
-      case VerificationStatus.COMPLETED:
-        return "bg-emerald-50 text-emerald-700";
-      case VerificationStatus.PENDING:
-        return "bg-amber-50 text-amber-700";
-      case VerificationStatus.FAILED:
-        return "bg-red-50 text-red-700";
-      default:
-        return "bg-gray-50 text-gray-700";
-    }
-  };
   if (selectedVerification) {
     return (
       <VerificationDetail
@@ -130,48 +98,52 @@ export const VerificationList = () => {
           <div className="divide-y divide-gray-200">
             {(
               getRequests?.data && (getRequests?.data as any)?.verifierSessions
-            )?.map((verification: any) => (
-              <div
-                key={verification.id}
-                onClick={() => setSelectedVerification(verification.id)}
-                className="p-4 hover:bg-gray-50 transition-colors cursor-pointer"
-              >
-                <div className="flex items-start justify-between mb-2">
-                  <div>
-                    <h3 className="text-lg font-medium text-gray-900">
-                      {verification.title}
-                    </h3>
-                    <p className="text-sm text-gray-500">
-                      Requested by{" "}
-                      {verification.requester.email ||
-                        formatWalletAddress(
-                          verification.requester.walletAddress
-                        )}
-                    </p>
-                  </div>
-                  <span
-                    className={`flex items-center px-3 py-1 rounded-full text-sm font-medium ${getStatusColor(
-                      verification.status as VerificationStatus
-                    )}`}
-                  >
-                    {getStatusIcon(verification.status as VerificationStatus)}
-                    <span className="ml-2">
-                      {verification.status.charAt(0).toUpperCase() +
-                        verification.status.slice(1)}
+            )?.map((verification: any) => {
+              const { icon, color, label } = getStatusDetails(
+                verification.status as VerificationStatus
+              );
+              return (
+                <div
+                  key={verification.id}
+                  onClick={() => setSelectedVerification(verification.id)}
+                  className="p-4 hover:bg-gray-50 transition-colors cursor-pointer"
+                >
+                  <div className="flex items-start justify-between mb-2">
+                    <div>
+                      <h3 className="text-lg font-medium text-gray-900">
+                        {verification.title}
+                      </h3>
+                      <p className="text-sm text-gray-500">
+                        Requested by{" "}
+                        {verification.requester.email ||
+                          formatWalletAddress(
+                            verification.requester.walletAddress
+                          )}
+                      </p>
+                    </div>
+                    <span
+                      className={`flex items-center px-3 py-1 rounded-full text-sm font-medium ${color}`}
+                    >
+                      {icon}
+                      <span className="ml-2">{label}</span>
                     </span>
-                  </span>
-                </div>
-                <div className="flex items-center justify-between text-sm text-gray-500">
-                  <div className="flex items-center space-x-4">
-                    <span>Submitted: {formatDate(verification.createdAt)}</span>
-                    <span>Deadline: {formatDate(verification.expiresAt)}</span>
                   </div>
-                  <div className="flex items-center gap-2 text-blue-600 hover:text-blue-700 font-medium">
-                    View Details <ArrowRight size={16} className="ml-1" />
+                  <div className="flex items-center justify-between text-sm text-gray-500">
+                    <div className="flex items-center space-x-4">
+                      <span>
+                        Submitted: {formatDate(verification.createdAt)}
+                      </span>
+                      <span>
+                        Deadline: {formatDate(verification.expiresAt)}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-2 text-blue-600 hover:text-blue-700 font-medium">
+                      View Details <ArrowRight size={16} className="ml-1" />
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>

@@ -179,29 +179,3 @@ export const BankConnection = ({
     </div>
   );
 };
-const StatusItem = ({
-  icon,
-  title,
-  status,
-}: {
-  icon: React.ReactNode;
-  title: string;
-  status: "complete" | "pending" | "error";
-}) => {
-  const getStatusColor = () => {
-    switch (status) {
-      case "complete":
-        return "text-emerald-600";
-      case "error":
-        return "text-red-600";
-      default:
-        return "text-gray-400";
-    }
-  };
-  return (
-    <div className="flex items-center space-x-2">
-      <div className={getStatusColor()}>{icon}</div>
-      <span className="text-sm text-gray-600">{title}</span>
-    </div>
-  );
-};

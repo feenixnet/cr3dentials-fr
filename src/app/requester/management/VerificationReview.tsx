@@ -28,6 +28,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { MonthlyIncomeVerification } from "../components/MonthlyIncomeVerification";
+import { StatusBadge } from "@/utils/status-utils";
 interface VerificationReviewProps {
   request: any;
   isLoading: boolean;
@@ -175,45 +176,6 @@ export const VerificationReview = React.memo(
   }
 );
 
-const DocumentItem = ({
-  name,
-  size,
-  status,
-}: {
-  name: string;
-  size: string;
-  status: VerificationStatus;
-}) => {
-  const getStatusIcon = () => {
-    switch (status) {
-      case VerificationStatus.VERIFIED:
-        return <CheckCircle size={16} className="text-emerald-500" />;
-      case VerificationStatus.PENDING:
-        return <AlertCircle size={16} className="text-amber-500" />;
-      case VerificationStatus.REJECTED:
-        return <XCircle size={16} className="text-red-500" />;
-    }
-  };
-
-  return (
-    <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-      <div className="flex items-center">
-        <FileText size={20} className="text-gray-400 mr-3" />
-        <div>
-          <p className="text-sm font-medium text-gray-900">{name}</p>
-          <p className="text-xs text-gray-500">{size}</p>
-        </div>
-      </div>
-      <div className="flex items-center space-x-3">
-        {getStatusIcon()}
-        <Button variant="ghost" size="icon" className="h-8 w-8">
-          <Download size={16} />
-        </Button>
-      </div>
-    </div>
-  );
-};
-
 const VerificationItem = React.memo(
   ({
     title,
@@ -224,17 +186,6 @@ const VerificationItem = React.memo(
     status: VerificationStatus;
     details: string;
   }) => {
-    const getStatusBadgeVariant = () => {
-      switch (status) {
-        case VerificationStatus.VERIFIED:
-          return "success";
-        case VerificationStatus.PENDING:
-          return "warning";
-        case VerificationStatus.REJECTED:
-          return "destructive";
-      }
-    };
-
     return (
       <div className="flex items-start justify-between p-3 bg-gray-50 rounded-lg">
         <div>
@@ -248,9 +199,7 @@ const VerificationItem = React.memo(
           </div>
         </div>
 
-        <Badge variant={getStatusBadgeVariant()} className="capitalize">
-          {status}
-        </Badge>
+        <StatusBadge status={status} />
       </div>
     );
   }

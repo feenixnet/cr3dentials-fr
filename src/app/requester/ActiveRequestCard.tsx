@@ -1,17 +1,16 @@
-import React from "react";
-import { Clock, CheckCircle, AlertTriangle, Link } from "lucide-react";
 import {
   Card,
   CardContent,
   CardFooter,
   CardHeader,
 } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { VerificationStatus } from "@/lib/utils";
 import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
-import { Button } from "@/components/ui/button";
+import { VerificationStatus } from "@/lib/utils";
+import { StatusBadge } from "@/utils/status-utils";
+import { Link } from "lucide-react";
 import { useRouter } from "next/navigation";
+import React from "react";
 
 interface ActiveRequestCardProps {
   title: string;
@@ -35,37 +34,6 @@ export const ActiveRequestCard = React.memo(
   }: ActiveRequestCardProps) => {
     const router = useRouter();
     const { copyToClipboard, isCopied } = useCopyToClipboard();
-
-    const getStatusIcon = (status: VerificationStatus) => {
-      switch (status) {
-        case VerificationStatus.PENDING:
-          return <Clock size={16} />;
-        case VerificationStatus.VERIFIED:
-          return <CheckCircle size={16} />;
-        case VerificationStatus.REJECTED:
-          return <AlertTriangle size={16} />;
-      }
-    };
-
-    const getStatusBadgeVariant = (status: VerificationStatus) => {
-      switch (status) {
-        case VerificationStatus.PENDING:
-          return "warning";
-        case VerificationStatus.VERIFIED:
-          return "info";
-        case VerificationStatus.REJECTED:
-          return "secondary";
-        default:
-          return "default";
-      }
-    };
-
-    const getStatusText = (status: string) => {
-      return status
-        .split("_")
-        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-        .join(" ");
-    };
 
     const handleCopyLink = () => {
       const requestLink = `${window.location.origin}?token=${token}&sessionId=${sessionId}`;
@@ -93,13 +61,7 @@ export const ActiveRequestCard = React.memo(
         <CardFooter className="flex flex-col pt-2 w-full gap-4">
           <div className="flex items-center justify-between pt-2 w-full">
             <span className="text-sm text-gray-500">{timeLeft}</span>
-            <Badge
-              variant={getStatusBadgeVariant(status as VerificationStatus)}
-              className="flex items-center gap-1"
-            >
-              {getStatusIcon(status)}
-              <span>{getStatusText(status)}</span>
-            </Badge>
+            <StatusBadge status={status} />
           </div>
 
           <div
