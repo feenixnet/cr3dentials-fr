@@ -1,21 +1,21 @@
 "use client";
-import React, {
-  useState,
-  Fragment,
-  useEffect,
-  Suspense,
-  useCallback,
-} from "react";
-import { ReclaimVerification } from "../steps/ReclaimVerificaton";
-import { ProofReview } from "../steps/ProofReview";
-import { ArrowLeft, ArrowRight, CheckCircle, Loader2 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { useSearchParams } from "next/navigation";
+import { DetailSkeleton } from "@/components/ui/loading";
+import { usePoll } from "@/hooks/use-poll";
 import useApi from "@/hooks/useApi";
 import { mappingTypeToTitle, VerificationStatus } from "@/lib/utils";
+import { CheckCircle } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import React, {
+  Fragment,
+  Suspense,
+  useCallback,
+  useEffect,
+  useState,
+} from "react";
 import { BankConnection } from "../steps/BankConnection";
-import { usePoll } from "@/hooks/use-poll";
+import { ProofReview } from "../steps/ProofReview";
+import { ReclaimVerification } from "../steps/ReclaimVerificaton";
 
 const VerificationProcess = () => {
   const searchParams = useSearchParams();
@@ -189,7 +189,7 @@ const VerificationProcess = () => {
 
 export const VerificationProcessPage = () => {
   return (
-    <Suspense fallback={<div>Loading...</div>}>
+    <Suspense fallback={<DetailSkeleton />}>
       <VerificationProcess />
     </Suspense>
   );
