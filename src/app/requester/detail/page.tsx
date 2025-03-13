@@ -2,7 +2,9 @@
 
 import React, { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { RequestDetails } from "../management/RequestDetails";
+const RequestDetailsComponent = React.lazy(
+  () => import("../management/RequestDetails")
+);
 
 const RequestDetail = () => {
   const searchParams = useSearchParams();
@@ -14,7 +16,7 @@ const RequestDetail = () => {
 
   return (
     <div className="h-full flex flex-col">
-      <RequestDetails requestId={requestId} />
+      <RequestDetailsComponent requestId={requestId} />
     </div>
   );
 };

@@ -186,6 +186,7 @@ const VerificationProcess = () => {
     </div>
   );
 };
+
 export const VerificationProcessPage = () => {
   return (
     <Suspense fallback={<div>Loading...</div>}>

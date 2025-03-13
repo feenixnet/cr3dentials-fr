@@ -2,8 +2,9 @@
 
 import React, { Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { VerificationDetail } from "../management/VerificationDetail";
-
+const VerificationDetail = React.lazy(
+  () => import("../management/VerificationDetail")
+);
 const RequestDetail = () => {
   const searchParams = useSearchParams();
   const requestId = searchParams.get("id");
