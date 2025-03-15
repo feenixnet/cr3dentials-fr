@@ -57,10 +57,6 @@ const VerificationProcess = () => {
     }
   }, [stepId, steps]);
 
-  const handleNext = () => {
-    setCurrentStep((prev) => Math.min(prev + 1, steps.length - 1));
-  };
-
   const handleBack = () => {
     setCurrentStep((prev) => Math.max(prev - 1, 0));
   };
@@ -118,12 +114,11 @@ const VerificationProcess = () => {
         return false;
     }
   };
-  usePoll(() => getRequestDetails?.refetch(), 10000, true);
 
-  const canProceed = () => {
-    if (currentStep === steps.length - 1) return true;
-    return isStepComplete(currentStep);
-  };
+  useEffect(() => {
+    getRequestDetails?.refetch();
+  }, []);
+  usePoll(() => getRequestDetails?.refetch(), 10000, true);
 
   return (
     <div className="max-w-4xl mx-auto p-6">
@@ -136,15 +131,7 @@ const VerificationProcess = () => {
           Protocol
         </p>
       </div>
-      {/* {getRequestDetails?.isFetching && (
-        <div className="flex items-center justify-center h-full">
-          <Loader2 className="w-4 h-4 animate-spin" />
-          <span className="ml-2">Fetching verification step...</span>
-        </div>
-      )}
-      {!getRequestDetails?.isFetching && (
-        <> */}
-      {/* Progress Steps */}
+
       <div className="mb-8">
         <div className="flex items-center">
           {steps.map((step: any, index: number) => (
@@ -181,8 +168,6 @@ const VerificationProcess = () => {
       <Card className="mb-6">
         <CardContent className="p-6">{renderStep()}</CardContent>
       </Card>
-      {/* </>
-      )} */}
     </div>
   );
 };

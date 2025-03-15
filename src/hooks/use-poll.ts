@@ -1,32 +1,35 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 /**
  * A hook that polls a function at a specified interval
  * @param fn The function to poll
  * @param interval The interval in milliseconds
  * @param immediate Whether to run the function immediately on mount
- * @returns An object with isPolling and stopPolling function
+ * @returns An object with isPolling state and control functions
  */
-export function usePoll<T>(
-  fn: () => Promise<T> | T,
-  interval: number = 5000,
-  immediate: boolean = true
-) {
-  const [isPolling, setIsPolling] = useState<boolean>(immediate);
-  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const mountedRef = useRef<boolean>(true);
+export function usePoll(fn, interval = 5000, immediate = true) {
+  const [isPolling, setIsPolling] = useState(immediate);
+  const timeoutRef = useRef(null);
+  const mountedRef = useRef(true);
+  const fnRef = useRef(fn);
+  const isRunningRef = useRef(false);
 
-  const stopPolling = () => {
+  // Update the function ref when fn changes
+  useEffect(() => {
+    fnRef.current = fn;
+  }, [fn]);
+
+  const stopPolling = useCallback(() => {
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current);
       timeoutRef.current = null;
     }
     setIsPolling(false);
-  };
+  }, []);
 
-  const startPolling = () => {
+  const startPolling = useCallback(() => {
     setIsPolling(true);
-  };
+  }, []);
 
   useEffect(() => {
     // Set mounted ref to true
@@ -37,40 +40,62 @@ export function usePoll<T>(
       mountedRef.current = false;
       if (timeoutRef.current) {
         clearTimeout(timeoutRef.current);
+        timeoutRef.current = null;
       }
     };
   }, []);
 
   useEffect(() => {
     const executePoll = async () => {
+      // Prevent concurrent executions
+      if (isRunningRef.current) return;
+
       if (!isPolling) return;
 
       try {
-        await fn();
+        isRunningRef.current = true;
+        await fnRef.current();
       } catch (error) {
         console.error("Error in poll function:", error);
+      } finally {
+        isRunningRef.current = false;
       }
 
       // Only set a new timeout if we're still mounted and polling
       if (mountedRef.current && isPolling) {
+        // Clear any existing timeout to prevent duplicates
+        if (timeoutRef.current) {
+          clearTimeout(timeoutRef.current);
+        }
         timeoutRef.current = setTimeout(executePoll, interval);
       }
     };
 
     // Start polling
-    if (isPolling) {
-      executePoll();
-    } else if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current);
-    }
-
-    // Clean up on effect change/unmount
-    return () => {
+    if (isPolling && !isRunningRef.current) {
+      // Clear any existing timeout first
       if (timeoutRef.current) {
         clearTimeout(timeoutRef.current);
       }
+      // Execute immediately if this is the first run and immediate is true
+      if (immediate && !timeoutRef.current) {
+        executePoll();
+      } else {
+        timeoutRef.current = setTimeout(executePoll, interval);
+      }
+    } else if (!isPolling && timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
+
+    // Clean up on effect change
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+        timeoutRef.current = null;
+      }
     };
-  }, [fn, interval, isPolling]);
+  }, [isPolling, interval, immediate]);
 
   return { isPolling, startPolling, stopPolling };
 }
