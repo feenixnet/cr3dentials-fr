@@ -53,9 +53,9 @@ export const Sidebar = () => {
           <SidebarMenuItem>
             <SidebarMenuButton
               asChild
-              isActive={pathname.startsWith("/requester")}
+              isActive={pathname.startsWith("/reviewer")}
             >
-              <Link href="/requester">
+              <Link href="/reviewer">
                 <ClipboardList size={20} />
                 <span>Reviewer Dashboard</span>
               </Link>
