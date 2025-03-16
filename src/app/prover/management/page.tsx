@@ -114,9 +114,9 @@ export const VerificationList = () => {
                       </h3>
                       <p className="text-sm text-gray-500">
                         Requested by{" "}
-                        {verification.requester.email ||
+                        {verification.reviewer.email ||
                           formatWalletAddress(
-                            verification.requester.walletAddress
+                            verification.reviewer.walletAddress
                           )}
                       </p>
                     </div>

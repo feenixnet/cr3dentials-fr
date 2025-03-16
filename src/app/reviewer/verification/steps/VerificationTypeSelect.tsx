@@ -5,7 +5,7 @@ export const verificationTypes = [
   {
     id: "income",
     title: "Income Verification",
-    description: "Verify income sources and amounts",
+    description: "Verify monthly income and sources",
     icon: DollarSign,
   },
   // {

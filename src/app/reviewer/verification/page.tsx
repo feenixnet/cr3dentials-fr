@@ -93,7 +93,7 @@ export const CreateVerificationRequest = () => {
           applicantLastName: formData.proverInfo.applicantLastName,
         },
       });
-      router.push(`/requester`);
+      router.push(`/reviewer`);
     }
   };
   const handleBack = () => {
@@ -172,7 +172,7 @@ export const CreateVerificationRequest = () => {
                 >
                   {index + 1}
                 </div>
-                <span className="ml-2 text-sm font-medium text-gray-900">
+                <span className="ml-2 text-sm font-medium text-gray-900 hidden sm:inline">
                   {step.title}
                 </span>
               </div>

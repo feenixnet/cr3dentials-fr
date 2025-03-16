@@ -42,7 +42,7 @@ export const ActiveRequestCard = React.memo(
 
     return (
       <Card
-        onClick={() => router.push(`/requester/detail?id=${sessionId}`)}
+        onClick={() => router.push(`/reviewer/detail?id=${sessionId}`)}
         className="cursor-pointer"
       >
         <div className="flex justify-between items-center">

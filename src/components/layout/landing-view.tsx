@@ -30,7 +30,7 @@ export const LandingView = () => {
         {/* Create Request Button */}
         <div className="flex flex-col sm:flex-row justify-center gap-4 mb-8">
           <button
-            onClick={() => router.push("/requester/verification")}
+            onClick={() => router.push("/reviewer/verification")}
             className="inline-flex items-center px-6 py-3 text-lg font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-colors"
           >
             Create New Request
