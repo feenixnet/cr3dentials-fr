@@ -20,7 +20,7 @@ export const reviewerView = () => {
   const router = useRouter();
   const getRequests = useApi({
     key: ["getRequests"],
-    url: "/verification/reviewer/sessions",
+    url: "/verification/requester/sessions",
     method: "GET",
   }).get;
 

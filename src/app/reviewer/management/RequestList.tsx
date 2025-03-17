@@ -15,7 +15,7 @@ export const RequestList = React.memo(
   ({ onSelectRequest, selectedId }: RequestListProps) => {
     const getRequests = useApi({
       key: ["getRequests"],
-      url: "/verification/reviewer/sessions",
+      url: "/verification/requester/sessions",
       method: "GET",
     }).get;
 
