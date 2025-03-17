@@ -62,9 +62,9 @@ export const VerificationDetail = React.memo(
             </h2>
             <p className="text-gray-600">
               Requested by{" "}
-              {getRequestDetails?.data?.reviewer.email ||
+              {getRequestDetails?.data?.requester?.email ||
                 formatWalletAddress(
-                  getRequestDetails?.data?.reviewer.walletAddress
+                  getRequestDetails?.data?.requester?.walletAddress
                 )}
             </p>
           </div>
