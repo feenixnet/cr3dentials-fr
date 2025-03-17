@@ -108,8 +108,8 @@ const RequestInformation = ({
           <InfoItem
             label="reviewer"
             value={
-              request?.reviewer?.email ||
-              formatWalletAddress(request?.reviewer?.walletAddress) ||
+              request?.requester?.email ||
+              formatWalletAddress(request?.requester?.walletAddress) ||
               "Unknown"
             }
           />
