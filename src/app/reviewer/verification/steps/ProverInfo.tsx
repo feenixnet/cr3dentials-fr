@@ -104,7 +104,7 @@ export const ProverInfo = ({ proverInfo, onChange }: ProverInfoProps) => {
   return (
     <div className="space-y-6">
       <h3 className="text-lg font-medium text-foreground mb-4">
-        Prover Information
+        Send Verification Request to:
       </h3>
       <div className="space-y-4">
         <div className="space-y-2">

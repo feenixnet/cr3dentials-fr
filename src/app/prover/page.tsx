@@ -49,7 +49,7 @@ export const ProverDashboard = () => {
                 key={request.id}
                 type={request.title}
                 id={request.id}
-                requester={
+                reviewer={
                   request.requester?.email ||
                   formatWalletAddress(request.requester?.walletAddress)
                 }

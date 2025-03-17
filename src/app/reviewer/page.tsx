@@ -16,11 +16,11 @@ import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { ActiveRequestCard } from "./ActiveRequestCard";
 
-export const RequesterView = () => {
+export const reviewerView = () => {
   const router = useRouter();
   const getRequests = useApi({
     key: ["getRequests"],
-    url: "/verification/requester/sessions",
+    url: "/verification/reviewer/sessions",
     method: "GET",
   }).get;
 
@@ -39,7 +39,7 @@ export const RequesterView = () => {
         </div>
         <Button
           className="flex items-center"
-          onClick={() => router.push("/requester/verification")}
+          onClick={() => router.push("/reviewer/verification")}
         >
           <Plus size={20} className="mr-2" />
           New Request
@@ -55,7 +55,7 @@ export const RequesterView = () => {
             <Button
               variant="link"
               className="flex items-center text-sm text-blue-600 hover:text-blue-700 p-0"
-              onClick={() => router.push("/requester/management")}
+              onClick={() => router.push("/reviewer/management")}
             >
               View all
               <ArrowRight size={16} className="ml-1" />
@@ -157,4 +157,4 @@ export const RequesterView = () => {
     </div>
   );
 };
-export default RequesterView;
+export default reviewerView;

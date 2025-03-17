@@ -106,10 +106,10 @@ const RequestInformation = ({
       ) : (
         <div className="grid grid-cols-2 gap-4">
           <InfoItem
-            label="Requester"
+            label="reviewer"
             value={
-              request?.requester?.email ||
-              formatWalletAddress(request?.requester?.walletAddress) ||
+              request?.reviewer?.email ||
+              formatWalletAddress(request?.reviewer?.walletAddress) ||
               "Unknown"
             }
           />

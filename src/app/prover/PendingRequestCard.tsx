@@ -25,7 +25,7 @@ interface Step {
 interface PendingRequestCardProps {
   id: string;
   type: string;
-  requester: string;
+  reviewer: string;
   deadline: string;
   steps: Step[];
   requestStatus: VerificationStatus;
@@ -34,7 +34,7 @@ export const PendingRequestCard = React.memo(
   ({
     id,
     type,
-    requester,
+    reviewer,
     deadline,
     steps,
     requestStatus,
@@ -120,7 +120,7 @@ export const PendingRequestCard = React.memo(
         <div className="flex justify-between items-start mb-3">
           <div>
             <h3 className="font-medium text-gray-900">{type}</h3>
-            <p className="text-sm text-gray-500">From {requester}</p>
+            <p className="text-sm text-gray-500">From {reviewer}</p>
           </div>
           <div className="flex flex-col items-end gap-2">
             <span
