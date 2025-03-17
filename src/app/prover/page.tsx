@@ -50,8 +50,8 @@ export const ProverDashboard = () => {
                 type={request.title}
                 id={request.id}
                 requester={
-                  request.requester.email ||
-                  formatWalletAddress(request.requester.walletAddress)
+                  request.requester?.email ||
+                  formatWalletAddress(request.requester?.walletAddress)
                 }
                 requestStatus={request.status}
                 deadline={formatDate(request.expiresAt)}

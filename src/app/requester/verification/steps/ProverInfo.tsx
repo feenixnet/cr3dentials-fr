@@ -1,25 +1,26 @@
-import React, { useEffect, useState, useCallback } from "react";
+import { Button } from "@/components/ui/button";
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@/components/ui/command";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Check, Loader2 } from "lucide-react";
-import { CommandItem } from "@/components/ui/command";
-import { CommandGroup } from "@/components/ui/command";
-import { CommandEmpty } from "@/components/ui/command";
-import { CommandList } from "@/components/ui/command";
-import { CommandInput } from "@/components/ui/command";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { Button } from "@/components/ui/button";
-import { ChevronsUpDown } from "lucide-react";
-import { Command } from "@/components/ui/command";
+import { Textarea } from "@/components/ui/textarea";
 import useApi from "@/hooks/useApi";
+import { validateInputString } from "@/lib/string-validator";
 import { cn } from "@/lib/utils";
 import { debounce } from "lodash";
-import { validateInputString } from "@/lib/string-validator";
+import { Check, ChevronsUpDown, Loader2 } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
 
 interface ProverInfoProps {
   proverInfo: any;
@@ -199,9 +200,7 @@ export const ProverInfo = ({ proverInfo, onChange }: ProverInfoProps) => {
                                 : "opacity-0"
                             )}
                           />
-                          {prover.email ||
-                            prover.walletAddress ||
-                            prover.phoneNumber}
+                          {prover || prover.walletAddress || prover.phoneNumber}
                         </CommandItem>
                       ))}
                     </CommandGroup>
